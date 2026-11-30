@@ -49,7 +49,7 @@ Why each principle and skill exists, and what we chose not to do. The decisions 
 
 **ADR placement.** A decision that touches one feature belongs with that feature. One that touches several belongs at the root, where every feature can find it. ADRs only for decisions that are hard to reverse, would surprise a reader, and came from a real trade-off, so they stay worth reading.
 
-**Design before tickets.** A UI ticket's checklist depends on what the screen looks like, so designing first avoids rewriting tickets.
+**Design before tickets.** A UI ticket's checklist depends on what the screen looks like, so designing first avoids rewriting tickets. It stays optional, since many screens are clear enough from the feature's flows and rules, and some developers design in code.
 
 ## Why each skill exists
 
@@ -59,7 +59,7 @@ Why each principle and skill exists, and what we chose not to do. The decisions 
 | `/architect` | Stack and structure are decided once, on purpose, and recorded |
 | `/setup-agent` | Rules the developer wants in every session, and the right skills loaded before coding. Optional, because the workflow already runs on default paths and `architecture.md`; a step most runs would skip should not stand in the lane |
 | `/features` | A full overview before splitting into tickets, so order and dependencies make sense |
-| `/design` | Screens exist before UI tickets are written |
+| `/design` | The look is decided once for the whole app, and each feature's screens exist and are checked against the feature before UI tickets are written. Tool-agnostic, because developers design in different tools; the design system uses the open DESIGN.md format so design tools and coding agents read one file |
 | `/tickets` | Work comes in small, end-to-end slices, each with blockers and both checklists |
 | `/build` | One ticket at a time, gated against unmade decisions, test first when wanted |
 | `/check` | A separate review pass, against conventions and against the ticket |

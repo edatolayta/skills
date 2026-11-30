@@ -82,6 +82,8 @@ When the request replaces something already in use (a framework, the database, t
 - **<Concern>**: <the one way>. Example: <path>
 ## Testing
 ## Deploy
+## Design
+<written by /design: the design tool, its exports and where tokens live>
 ## Setup
 <new apps, until the project exists: the commands that create it, in order>
 ## Existing docs

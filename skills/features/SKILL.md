@@ -37,7 +37,7 @@ What makes a feature:
 
 For each feature:
 
-1. **Slug**: one or two lowercase words, joined with a hyphen, using the glossary term if there is one. It prefixes ticket ids, so never rename one that has tickets.
+1. **Slug**: one or two lowercase words, joined with a hyphen, using the glossary term if there is one. It prefixes ticket ids, so never rename one that has tickets. Never `all`, which `/design all` uses.
 2. **Intent**: one line, from the user's side.
 3. **Flows**: what the user does, step by step.
 4. **Rules**: the behaviour two builders would get differently: limits, permissions, what happens on failure or empty data.
@@ -91,7 +91,7 @@ Order rows by build order: dependencies first, then the flow that proves the app
 
 Name the files written and show the index rows added or changed, then finish as `interview` says. The Next line, for the first feature in build order that is not `existing` and has no tickets:
 
-- `Screens: yes` and no `design.md` → `Next: /design <slug>`.
+- `Screens: yes`, no `design.md`, and `architecture.md` `## Design` does not say `Tool: none` → `Next: /design <slug>`, or `Next: /design` when there is no `DESIGN.md` yet. Add "or /tickets <slug> to build without a design".
 - Otherwise → `Next: /tickets <slug>`.
 - A revised feature that already has tickets → `Next: /tickets <slug>`, to bring them in line.
 - Enrolling only, nothing new planned: no `architecture.md` → `Next: /architect`, to describe the code's patterns before new work; otherwise `Next: /features <what it does>` when there is new work.

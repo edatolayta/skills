@@ -15,7 +15,7 @@ Three forms:
 1. Find the control folder from the root `AGENTS.md` `## Workflow` section (default `.workflow`). If its `index.md` is missing:
    - The repo has code (a package manifest or source tree) → report: "This repo isn't using the workflow yet. For a new feature, run `/features <what it does>`. For a small change, make a tweak ticket with `/tickets tweak`. To enroll its current features, run `/features`." Then stop.
    - Empty project → recommend the first of these that is missing or still has a `## Still to ask` section (an unfinished interview): `idea.md` → `/idea`, `architecture.md` → `/architect`, else `/features`. An `AGENTS.md` with `## Still to ask` comes first → `/setup-agent`. Then stop.
-2. Read `index.md`. If it has `## Still to ask`, a features interview is unfinished: recommend its `Resume with` command before anything else.
+2. Read `index.md`. If it has `## Still to ask`, a features interview is unfinished: recommend its `Resume with` command before anything else. Then search `DESIGN.md` and each `design.md` for a `## Still to ask` line (search, don't read them): an unfinished design interview → `/design` or `/design <feature>`.
 3. For each feature not `existing`, list `<home>/tickets/` and read only each ticket's frontmatter (stop at the closing `---`). Never read ticket bodies here. Include `.workflow/features/misc/tickets/` if present.
 4. Derive ready/blocked and feature progress. Flag: a home path that does not exist, a `blocked_by` id that does not exist, a dependency cycle, a ticket `in-progress` with every Agent checklist item ticked.
 5. Report in this shape, dropping empty sections:
@@ -48,7 +48,7 @@ Pick Next in this order, first match wins:
 1. Anything needs-review → your sign-off (it unblocks others).
 2. Anything in-progress → `/build <id>` to resume.
 3. A ready ticket → `/build <id>`, preferring the one that unblocks the most, then the earliest index row.
-4. A feature with `Screens: yes` and no `design.md` → `/design <feature>`.
+4. A feature with `Screens: yes`, no `design.md` and no tickets, unless `architecture.md` `## Design` says `Tool: none` → `/design <feature>`, or `/design` first if there is no `DESIGN.md`. Add "or /tickets <feature> to build without a design". A feature with tickets and no `design.md` skipped design; never suggest it.
 5. A non-existing feature with no tickets → `/tickets <feature>`.
 6. Everything done → `/features` to plan more.
 

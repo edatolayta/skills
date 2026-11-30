@@ -165,3 +165,47 @@ The developer wanted agent setup to be optional: only for when they have specifi
 - An unfinished features interview saves its questions under `## Still to ask` in `index.md`, with a `Resume with:` line, for both forms. `/next` already reads the index, so it finds the interview without opening every `feature.md`.
 - Parked items for /design move from `idea.md` and `architecture.md` into the matching `feature.md`, so `/design` reads only its feature.
 - A slug is never renamed, and a row never deleted, once its feature has tickets.
+
+## 18. Drafted `/design`
+
+The developer designs in Stitch through its MCP server, but other developers use other tools, and asked four things: how to name the tool, whether making the design is separate from building it, how to check a generated design is what was expected, and where branding and theme go.
+
+**Decided:**
+- No tool is built in. `/design` records the tool once in `design-system.md`: ⭐ one the agent can reach (Stitch, Figma or similar through an MCP server), else the developer's own tool with links and exported images, else text-only screen specs. The skill names Stitch only as an example.
+- Making the design is separate from building it. `/design` makes or reads screens and records them; it never writes app code or tickets. `/tickets` turns each screen's Must match lines into checklist items and `/build` implements them. Screens the developer made in their tool are read, never edited; a change is a new copy beside them.
+- Brand, theme, components and accessibility are app-wide, so they are decided once with `/design` (no argument) in `.workflow/design-system.md`, before any feature's screens. In an existing app they are described from the theme in code and existing brand docs. Once the code has a theme file, the file links it instead of repeating values. When the tool keeps its own design system, it is created from the file, which stays the source of truth.
+- Design tools add things nobody asked for, so every screen is checked before approval: every flow step reached, every state shown, nothing that `feature.md` does not cover (each extra is a question, ⭐ drop it), design system and accessibility followed, glossary terms on screen, placeholders marked. Then the developer approves in round 2.
+- `design.md` records per screen the flow step, states, image, tool link, Must match and Free to differ. It no longer lists which tickets use each screen; tickets name their screens in `design:` and the reverse is derived.
+- Screen images are saved to `<home>/design/<screen>.png` when the tool can export them, so `/build` and `/check` work without the tool.
+- A revision compares the tool's current screens with `design.md`, reports every difference, and names the tickets that use a changed screen; one already started or done is a question (⭐ a tweak ticket).
+- Open question 4 (how `/design` connects to Stitch) is closed by the above.
+
+## 19. DESIGN.md, exports, generation and tool setup
+
+Reviewing the `/design` draft raised four questions: how `design-system.md` differs from the common `DESIGN.md`, why screen exports were fixed to `.png`, whether approval is what makes screens in Stitch, and whether `/design` should ask for the tool, set up its MCP server, add the project and write the prompts.
+
+**Decided:**
+- `design-system.md` is replaced by a root `DESIGN.md` in the open DESIGN.md format (Google Labs, Apache-2.0): tokens in YAML front matter, then fixed sections from Overview to Do's and Don'ts. Stitch imports and exports it and coding agents read it, so one file serves the tool and the build. Brand and logo go in Overview, voice in Voice & Content Strategy, accessibility rules in Do's and Don'ts. An existing `DESIGN.md` is used where it is and never reworded. The format's linter is run when installed, never installed.
+- Workflow facts that are not part of that format (the tool, project, exports, which side owns the tokens) go in a new `## Design` section of `architecture.md`. Open items left by the design system interview go to `architecture.md` `## Open`, so `DESIGN.md` holds only the format's sections.
+- Tokens have one source: `DESIGN.md` in a new app, the code theme in an existing one. A revision brings the other in line.
+- Exports are whatever the tool gives per screen (an image, code such as Stitch's HTML, or only a link), saved in `<home>/design/` and listed per screen in `design.md`. No file type is fixed.
+- Approval does not start generation. Confirming the screen list in round 1 does: the agent writes one prompt per screen (purpose, platform, regions, elements with real copy, state, ending "only these elements"), saves it in `design.md`, and generates in the tool. Round 2 approves what was generated; approval then exports the files. For the design system, approval creates the project and loads `DESIGN.md` into the tool.
+- `/design` asks for the tool and the project (an existing one, or ⭐ a new one named after the app). It never installs or configures an MCP server, since that needs the developer's sign-in or key: a tool not connected is the developer's to connect, and loading and generating wait for the next `/design`. In the developer's-own-tool mode the saved prompts are what the developer pastes in.
+
+## 20. Tool first, an explicit trigger, and `/design all`
+
+Three more questions on `/design`: whether the tool must be gathered and connected before anything else runs, what makes the agent send prompts to Stitch or Figma, and whether every feature can be designed in one go.
+
+**Decided:**
+- The tool is settled first, in a round of its own, because the theme variants, the project and every screen depend on it. A tool already named in `AGENTS.md` Tools or a Parked item is not asked. A chosen tool with no MCP server in this session stops `/design` before any other question, with `Next: /design (after you connect <tool>)`. The agent still never installs or configures it, since that needs the developer's sign-in or key; a developer who would rather not connect it picks the own-tool or text-only way. A screens run whose recorded tool is unreachable stops the same way.
+- Generation needs an explicit yes. Prompts are saved to `design.md` before round 1, so the developer can read or edit them, and round 1 ends with `Generate these <N> screens in <tool>, project <name>? ⭐ yes`. A no keeps the prompts and the next run asks again. Generated screens record their tool id and are never sent twice; a timed-out generation is looked for in the project before resending. This replaces "confirming the list starts the work" from entry 19, which sent work to an external tool without a clear yes.
+- `/design all` (or any text asking for every feature) designs every feature with screens and no `design.md`, in build order, as one interview with one trigger. Each feature's questions are saved in its own `design.md`, so either form resumes them. `all` is therefore never a feature slug. After `/design`, the Next line is `/design all` when more than one feature needs screens.
+
+## 21. Design is optional
+
+The developer wanted to be able to skip design and still ticket and build features with screens.
+
+**Decided:**
+- `/design` is never required. A feature with screens can go straight to `/tickets`; its screens are built from `feature.md` flows and rules, `DESIGN.md` if there is one, else the UI library's defaults and the app's existing screens. Its developer checklist gets "<screen> looks right on the device" instead of a match against a design.
+- Skipping is derived, not stored, for one feature: a feature with tickets and no `design.md` skipped design, and nothing suggests `/design` for it again. For the whole app, the tool question offers none, which records `Tool: none` in `architecture.md` `## Design`; running `/design` again replaces it.
+- `/features` and `/next` still suggest `/design` for a feature with screens, no `design.md` and no tickets, but add "or /tickets <slug> to build without a design".
