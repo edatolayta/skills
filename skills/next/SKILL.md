@@ -15,7 +15,7 @@ Three forms:
 1. Find the control folder from the root `AGENTS.md` `## Workflow` section (default `.workflow`). If its `index.md` is missing:
    - The repo has code (a package manifest or source tree) → report: "This repo isn't using the workflow yet. For a new feature, run `/features <what it does>`. For a small change, make a tweak ticket with `/tickets tweak`. To enroll its current features, run `/features`." Then stop.
    - Empty project → recommend the first of these that is missing or still has a `## Still to ask` section (an unfinished interview): `idea.md` → `/idea`, `architecture.md` → `/architect`, else `/features`. An `AGENTS.md` with `## Still to ask` comes first → `/setup-agent`. Then stop.
-2. Read `index.md`.
+2. Read `index.md`. If it has `## Still to ask`, a features interview is unfinished: recommend its `Resume with` command before anything else.
 3. For each feature not `existing`, list `<home>/tickets/` and read only each ticket's frontmatter (stop at the closing `---`). Never read ticket bodies here. Include `.workflow/features/misc/tickets/` if present.
 4. Derive ready/blocked and feature progress. Flag: a home path that does not exist, a `blocked_by` id that does not exist, a dependency cycle, a ticket `in-progress` with every Agent checklist item ticked.
 5. Report in this shape, dropping empty sections:

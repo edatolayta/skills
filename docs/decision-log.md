@@ -152,3 +152,16 @@ The developer wanted agent setup to be optional: only for when they have specifi
 - It never installs skills or tools. One the developer names that is not installed is recorded with a note to install it first.
 - Changing a `## Workflow` path moves nothing; existing homes stay where `index.md` says.
 - Because it is optional, it no longer creates the project. The first ticket is now the recommended owner of the Setup commands (open question 6).
+
+## 17. Drafted `/features`
+
+**Decided:**
+- `/features` decides what gets built, in what order, and what done means per feature. It never designs screens, writes tickets or writes code.
+- A feature is a capability a user sees working end to end, about three to five tickets. Shared groundwork (sign-in, the data layer) is its own feature only when others depend on it. Only v1 enters the index; Later stays in `idea.md`.
+- Planning the whole list opens round 1 with the drafted list in build order, and Q1 confirms it (split, merge, rename, reorder), because the list itself is the biggest decision.
+- Each `feature.md` holds flows, rules (behaviour two builders would get differently), done when, not doing, existing code it builds on, and linked docs. Rules and Not doing were added to the agreed topics so `/tickets` and the `/build` gate have something to check against.
+- Enrolling an existing app groups features by what the user can do, even in code organised by layer. An existing feature gets an index row only, plus a `feature.md` just when docs live elsewhere or its code spans layers. No flows or done when are written for it.
+- A small change to one feature is sent to `/tickets tweak`; `migrate-<slug>` takes its scope from the `Moving from` note in `architecture.md` and goes before the features whose code it moves.
+- An unfinished features interview saves its questions under `## Still to ask` in `index.md`, with a `Resume with:` line, for both forms. `/next` already reads the index, so it finds the interview without opening every `feature.md`.
+- Parked items for /design move from `idea.md` and `architecture.md` into the matching `feature.md`, so `/design` reads only its feature.
+- A slug is never renamed, and a row never deleted, once its feature has tickets.
