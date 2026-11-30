@@ -91,6 +91,16 @@ Files touched, written by the build step. Review reads this list, not git.
 Reopen reasons, assumptions made during build, open questions.
 ```
 
+Writing one, whichever step does it:
+
+- **What to build**: the behaviour from the user's view, naming the flow steps and rules it covers in `feature.md`'s words, the screens, and the code paths it touches (from `feature.md` Code or `architecture.md` Structure). Point to the docs; don't copy whole sections.
+- **Agent checklist**: one observable behaviour per item, small enough to become one test (`Wrong code shows "Code doesn't match" and keeps the input`), then `Tests pass`, and typecheck and lint where the app has them. Per `design` screen, one item for each Must match line it covers. Free to differ lines are never checked.
+- **Human checklist**: only what the agent cannot prove: on a real device, feel, final copy, real third-party services. Per `design` screen: `<screen> looks like the design on the device`; a screen built with no `design.md`: `<screen> looks right on the device`. Never repeat an Agent item.
+- **Coverage**: a feature's tickets together put every Flow step, Rule and Done when line in `feature.md`, and every Must match line in `design.md`, in an Agent checklist, and nothing under Not doing.
+- **`design`**: the screen slugs from `design.md` the ticket builds, else `[]`.
+- **`tdd`**: `yes` for behaviour a test can reach (rules, data, flows), `no` for layout-only, setup and config tickets, and `no` everywhere when the app has no test runner.
+- `CONTEXT.md` terms throughout.
+
 Every ticket has both checklists, always. Never ask whether to add them. The build step ticks each Agent item (`- [x]`) as soon as that item works, never all at the end, so a stopped build resumes at the first unticked item. Only the developer ticks Human items. A bug ticket's Agent checklist always includes `Original repro now passes` and `Regression test passes`.
 
 ## Status
@@ -115,6 +125,7 @@ Derived: a `ready-for-agent` ticket is **blocked** while any `blocked_by` ticket
 - **Adopt an existing app**: features (lists existing ones as `existing`, links their docs) → then the feature lane for new work.
 - **Agent setup** is optional in every lane: `/setup-agent` writes `AGENTS.md` when the developer wants agent rules, skills or tools, or homes outside `.workflow/`. Without it, the defaults above apply.
 - **Feature**: `/features <what it does>` adds the index row and `feature.md` → design if screens (optional) → tickets → build. Works in an existing app before full adoption.
+- **Skipping tickets** (or more): `/build <feature>` or `/build <what to build>` writes the one ticket it needs, so idea → features → build, idea → build and architect → features → build all work. Planning steps skipped leave their decisions to the build's gate.
 - **Tweak**: one ticket in the closest feature's home (or `misc`), both checklists, then build.
 - **Bug**: debug → bug ticket → developer signs off.
 - **Trivial** (typo, a color): no workflow at all.

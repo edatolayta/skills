@@ -2,7 +2,7 @@
 
 The decision record for this skill set. Read this before adding or changing a skill. When a decision changes, update this file in the same change.
 
-Status: design settled, ten skills drafted (`workflow-files`, `next`, `idea`, `interview`, `glossary`, `architect`, `setup-agent`, `features`, `design`, `tickets`). Plugin name still open.
+Status: design settled, eleven skills drafted (`workflow-files`, `next`, `idea`, `interview`, `glossary`, `architect`, `setup-agent`, `features`, `design`, `tickets`, `build`). Plugin name still open.
 
 ---
 
@@ -44,13 +44,14 @@ It is fully independent: no dependency on any other skill set, one install gets 
 | New app | idea, architect, features, design (features with screens only, optional), tickets, build |
 | Adopt an existing app | features (lists current features as `existing`, links their docs), then the feature lane for new work |
 | Feature | `/features <what it does>` adds the index row and `feature.md`, then design if it has screens, tickets, build. Works in an existing app before full adoption |
+| Skip tickets | `/build <feature>` (from features, with or without architect) or `/build <what to build>` (straight from the idea) writes the one ticket it needs, then builds it. Decisions the skipped steps would have made are asked at the build's gate |
 | Tweak | one ticket in the closest feature home (or `misc`), both checklists, then build |
 | Bug | debug, which ends in a bug ticket; developer signs off |
 | Trivial (typo, a colour) | no workflow at all |
 
 `/setup-agent` is optional in every lane: run it when the developer wants rules every agent session follows, skills or tools loaded before coding, or feature homes outside `.workflow/`. Without it, every skill uses the default paths and the patterns in `architecture.md`.
 
-Rule of thumb: if you would want a checklist to review, make a ticket. If not, skip the workflow.
+Rule of thumb: if you would want a checklist to review, make a ticket. If not, skip the workflow. Building always has a ticket; skipping `/tickets` only skips the split and its interview.
 
 ### The new app flow, step by step (the developer's original plan, with agreed changes)
 
@@ -60,8 +61,8 @@ Rule of thumb: if you would want a checklist to review, make a ticket. If not, s
 4. **Features.** The full feature overview, every feature described.
 5. **Design** (moved before tickets, optional). Once per app: the design tool and project, then brand and theme in `DESIGN.md`. Then for each feature with screens: its screens, generated through the tool's MCP server (Stitch, Figma, or text only) from saved prompts and checked against the feature. Moved earlier because UI tickets' checklists depend on the screens. Skippable per feature (go straight to tickets) or for the whole app (`Tool: none`); the build then works from `feature.md` and `DESIGN.md`.
 6. **Tickets.** Each feature is split into tickets (roughly 3 to 5 per feature) with dependencies and both checklists. Checklists are always created; the developer never has to ask for them.
-7. **Build.** Test first is optional per ticket (`tdd: yes|no`). When on, each agent checklist item becomes a failing test, one at a time, then made to pass. Never all tests up front.
-8. **Verify.** The agent completes its checklist and ticks each item as it works, then moves the ticket to `ready-for-human`. The developer does the Human checklist and signs off.
+7. **Build.** Gate first: every value and choice the ticket needs has a source in the docs or code, or is asked. Test first is optional per ticket (`tdd: yes|no`). When on, each agent checklist item becomes a failing test, one at a time, then made to pass. Never all tests up front.
+8. **Verify.** The agent completes its checklist and ticks each item as it works, then moves the ticket to `ready-for-human`. `/check` reviews it in a fresh pass; the developer does the Human checklist and signs off.
 9. **Next ticket.** Whatever the sign-off unblocked; `/next` shows it.
 
 ## 5. Files and layout
@@ -141,7 +142,7 @@ tdd: yes
 ## Agent checklist
 ## Human checklist
 ## Changes        (files touched; written by build, read by check instead of a git diff)
-## Notes          (reopen reasons, assumptions, open questions)
+## Notes          (Reopened, Assumed, Found and Stuck lines, open questions)
 ```
 
 A bug ticket's agent checklist always includes "Original repro now passes" and "Regression test passes".
@@ -173,8 +174,8 @@ Derived: a `ready-for-agent` ticket is blocked while any blocker is not done. Th
 | `/features [what it does]` | No argument: plan the v1 feature list into `index.md` and `feature.md` files, round 1 opening with the drafted list in build order; in an existing app, enroll current features as `existing` (grouped by what the user can do, even in code organised by layer), with a `feature.md` only for docs kept elsewhere or code spread across layers. A feature is a capability seen end to end, about three to five tickets; shared groundwork is its own feature only when others depend on it; Later stays in `idea.md`. Without a `## Workflow` section, new homes follow the pattern of existing per-feature docs if the code has one. With an argument: add or revise one feature after a short interview (intent, flows, rules, done when, not doing, screens, depends on, where its home goes); a small change to one feature is sent to `/tickets tweak`; `migrate-<slug>` takes its scope from the `Moving from` note. In an existing app with no `index.md` yet, create it with just that row; the rest can be enrolled later. Unanswered questions go under `## Still to ask` in `index.md` with a `Resume with:` line, so `/next` finds them. Moves Parked items for /design into the matching `feature.md`. Never renames a slug or deletes a row that has tickets | **drafted** |
 | `/design [feature \| all]` | Optional: nothing later requires a design. No argument, once per app: the design tool first, in a round of its own (settled without asking when `AGENTS.md` Tools or a Parked item names it; ⭐ one the agent reaches through an MCP server, else the developer's own tool fed with prompts the agent writes, else text only, or none to skip design for the whole app). A chosen tool not connected stops the step before any other question, with `Next: /design (after you connect <tool>)`; never installs or configures an MCP server. Then the project (an existing one or ⭐ a new one) and brand, theme, components and rules in a root `DESIGN.md` in the open DESIGN.md format, theme picked from variants generated on the main screen. After approval it creates the project and loads `DESIGN.md` into the tool. Records tool, exports and token source in `architecture.md` `## Design`. With a feature: the screen list and one prompt per screen (ending "only these elements") are saved to `design.md` before round 1; round 1 ends with the trigger, `Generate these <N> screens in <tool>, project <name>? ⭐ yes`, and nothing is sent without that yes. A screen with a tool id is never sent again. `all`: every feature with screens and no `design.md`, in build order, one interview with one trigger. The developer's own screens are read, never edited. Every screen is checked against `feature.md` (each flow step reached, states shown, nothing added), `DESIGN.md` and `CONTEXT.md`, then approved in round 2; approved screens are exported into `<home>/design/` in whatever form the tool gives. `design.md` records per screen the prompt, what the build must match and what may differ, never which tickets use it. A revision compares the tool's screens with `design.md` and names affected tickets. Never writes app code or tickets | **drafted** |
 | `/tickets <feature>` | Split one feature into vertical slices (thinnest end-to-end path first, roughly three to five, more than six asks to split the feature), groundwork in the first ticket that needs it. Stops when the feature is not in the index or is `existing`, its `design.md` has `## Still to ask`, or a feature it depends on has no tickets. `blocked_by` only for real build or test dependencies, naming the specific ticket across features. `tdd` ⭐ yes for behaviour a test reaches, no for layout, setup and config. Checks every Flow step, Rule, Done when and Must match line lands in an Agent checklist, nothing from Not doing, and asks about any value with no named source. Agent items are one test-sized behaviour each plus tests, typecheck and lint; one per Must match line a screen covers; Human checklist only what the agent cannot prove, with `<screen> looks like the design on the device` (or `looks right` with no `design.md`). In a new app with no project yet, the first ticket runs the `## Setup` commands. Ticket files are written before round 1; unanswered questions go under `## Still to ask` in `index.md` with `Resume with: /tickets <feature>`. A revision updates tickets not yet started in place; a started or done ticket that no longer matches is a question (⭐ a new tweak ticket, or reopen). `/tickets tweak <what changes>`: one `tweak` ticket in the home of the feature it touches (`existing` included), else `misc`; creates `index.md` with that one row if missing; more than one ticket of work goes to `/features`; a contradicted Rule or Must match line is updated in the same step. Never writes app code or tests | **drafted** |
-| `/build <id>` | Gate first (stop if the ticket needs an undecided decision; record any assumption in Notes), optional test first, build, tick each agent checklist item as it works, fill Changes, set `ready-for-human`. Runs `/check` at the end | not yet |
-| `/check [id]` | Review the files in a ticket's Changes list against `AGENTS.md` conventions and against the ticket's checklist. Reports only; never edits | not yet |
+| `/build [id \| feature \| what to build]` | One ticket into working, tested code. Stops on a ticket that is done, `ready-for-human`, blocked, or whose feature's tickets or design interview is unfinished. No ticket (tickets skipped): writes one without an interview, scoped from `feature.md` and `design.md`, else `idea.md`, else the text, adding the index row if missing; its Agent checklist alone meets the coverage rule; more than one build session's work is said in one line, with `/tickets` as the way to split. Gate: every value and choice two builders would make differently needs a source in the docs or code; otherwise one interview round saved under the ticket's `## Still to ask`, answers written to the doc that should have held them, `Assumed:` in Notes when the developer says build anyway. Idea → build with no `architecture.md` and no code asks stack, structure and test runner and writes them to `architecture.md`. Runs `## Setup` on a new app's first build, then deletes it. Reopen reasons become `Fixed:` Agent items built first. Works down the Agent checklist (`test-first` when `tdd: yes`), ticks each item when proven, fills Changes as it goes; follows `architecture.md`, then nearby code; design exports are reference only, and the build uses the approved files in `<home>/design/`, never the tool's current screen; a screen with no file is fetched read only from a reachable tool, else asked at the gate (⭐ connect the tool, or drop in the file, or build from Must match with `Assumed:`). Out-of-scope problems become `Found:` notes, unworkable items `Stuck:` notes. Never installs an unnamed package. Full suite, typecheck and lint at the end; all ticked and green → `ready-for-human`, `Next: /check <id>` | **drafted** |
+| `/check [id]` | Review the files in a ticket's Changes list against `AGENTS.md` conventions and against the ticket's checklist, in a fresh pass after `/build`. Reports only; never edits | not yet |
 | `/debug` | Reproduce, narrow down, test one guess at a time, fix, add a regression test, then write a bug ticket in the right feature home. Asks before anything git-like | not yet |
 | `/next` | Where am I, what's next; `/next done <id>` to sign off, `/next reopen <id> <reason>` | **drafted** |
 
@@ -182,21 +183,16 @@ Derived: a `ready-for-agent` ticket is blocked while any blocker is not done. Th
 
 | Skill | Job | Draft |
 |---|---|---|
-| `workflow-files` | Paths, index, ticket format, statuses, lanes, Next line | **drafted** |
+| `workflow-files` | Paths, index, ticket format and how each section is written (checklists, coverage, `design`, `tdd`), statuses, lanes, Next line | **drafted** |
 | `interview` | Draft every answer first and ask only where a wrong guess changes what gets built. Two rounds, three at most, up to eight questions each, numbered Q1… across rounds, each with ❓ and a ⭐ recommended answer; `ok` accepts every ⭐. The picker only for rounds of four or fewer. Saves to the target file after every round, with unanswered questions under `## Still to ask`, so a new session re-shows the same questions | **drafted** |
 | `glossary` | Maintain `CONTEXT.md` and write ADRs to the right folder by the ADR rule | **drafted** |
 | `test-first` | One failing test per agent checklist item, then make it pass; test behaviour through public interfaces | not yet |
 
 ### Ideas to bring into specific skills
 
-- `/build` gate: list every value the ticket must produce or show; if the ticket, feature docs or `AGENTS.md` don't say where a value comes from, that is an unmade decision. Stop and ask, or (if the developer says build anyway) record the assumption in Notes.
 - `/next` reads only each ticket's frontmatter, never full bodies, to stay cheap.
 - Split long docs into "what the builder needs" and "why we decided" so builds don't pay for history.
 - `/check` could optionally run on a different model than the one that wrote the code.
-- `/build` without `design.md` (design skipped): a UI ticket has `design: []`; the screen is built from `feature.md` flows and rules, `DESIGN.md` if any, else the UI library's defaults and the app's existing screens.
-- `/build` stops when `index.md` `## Still to ask` has `Resume with: /tickets <the ticket's feature>`: the ticket list is not settled yet.
-- `/build` on the first ticket of a new app runs the `architecture.md` `## Setup` commands, then deletes `## Setup`, since the project now exists.
-- `/build`: a screen's exported image and code are reference only; code follows `architecture.md` and `DESIGN.md`. In a new app, the first ticket that builds UI creates the theme file from `DESIGN.md` tokens (the format's CLI can export Tailwind or DTCG tokens).
 
 ## 7. Naming and packaging
 
@@ -217,7 +213,7 @@ Derived: a `ready-for-agent` ticket is blocked while any blocker is not done. Th
 ## 9. Next steps
 
 1. Decide the plugin name.
-2. Draft the rest of the new app lane: `/build` (next), with `test-first`.
-3. Try `/idea`, `/architect`, `/setup-agent`, `/features`, `/design` and `/tickets` on a real app idea to test `interview` and `glossary` early.
+2. Draft `test-first` (next; `/build` already loads it for `tdd: yes` tickets), then `/check`.
+3. Try `/idea`, `/architect`, `/setup-agent`, `/features`, `/design`, `/tickets` and `/build` on a real app idea, including a lane that skips tickets, to test `interview` and `glossary` early.
 4. Draft the rest, then add the plugin manifest and README.
 5. Try the full flow on a real project, then the adopt lane on an existing one.

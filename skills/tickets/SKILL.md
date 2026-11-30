@@ -31,23 +31,16 @@ Draft the whole list, then check it, before asking anything.
 - **Groundwork** lands in the first ticket that needs it.
 - **New app, first ticket of the first feature**, when the project does not exist yet: it runs the commands under `architecture.md` `## Setup`, and its Agent checklist includes `Dev, test and lint commands run`.
 - **`blocked_by`**: only a ticket that must be done before this one can be built or tested, not one that merely comes earlier. Cross-feature blockers name the specific ticket in the feature depended on. No cycles.
-- **`design`**: the screen slugs from `design.md` the ticket builds, else `[]`.
-- **`tdd`**: ⭐ `yes` for behaviour a test can reach (rules, data, flows), `no` for layout-only, setup and config tickets, and `no` everywhere when `architecture.md` has no test runner.
+- **`design`** and **`tdd`**: as `workflow-files` says; `tdd` is a ⭐ the developer can change in round 1.
 
 Check the draft against the docs:
 
-- Every Flow step, Rule and Done when line in `feature.md`, and every Must match line in `design.md`, lands in at least one ticket's Agent checklist.
-- Nothing under Not doing is in any ticket.
+- The tickets meet the coverage rule in `workflow-files`.
 - A value a ticket must show or store whose source no doc names (a limit, a copy line, where a number comes from) is a question for round 1, not a guess.
 
 ## 3. Write each ticket
 
-Shape, statuses and file name from `workflow-files`. Numbers continue past the highest in the home's `tickets/`; never renumber. Every ticket starts `status: ready-for-agent`.
-
-- **What to build**: the behaviour from the user's view, naming the flow steps and rules it covers in `feature.md`'s words, the screens, and the code paths it touches (from `feature.md` Code or `architecture.md` Structure). Point to the docs; don't copy whole sections.
-- **Agent checklist**: one observable behaviour per item, small enough to become one test (`Wrong code shows "Code doesn't match" and keeps the input`), then `Tests pass`, and typecheck and lint where the app has them. Per `design` screen, one item for each Must match line it covers. Free to differ lines are never checked.
-- **Human checklist**: only what the agent cannot prove: on a real device, feel, final copy, real third-party services. Per `design` screen: `<screen> looks like the design on the device`; a screen built with no `design.md`: `<screen> looks right on the device`. Never repeat an Agent item.
-- Use `CONTEXT.md` terms throughout.
+Shape, statuses, file name and what goes in each section from `workflow-files`. Numbers continue past the highest in the home's `tickets/`; never renumber. Every ticket starts `status: ready-for-agent`.
 
 ## 4. Ask and save
 

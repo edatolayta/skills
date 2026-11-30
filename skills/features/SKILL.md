@@ -92,6 +92,6 @@ Order rows by build order: dependencies first, then the flow that proves the app
 Name the files written and show the index rows added or changed, then finish as `interview` says. The Next line, for the first feature in build order that is not `existing` and has no tickets:
 
 - `Screens: yes`, no `design.md`, and `architecture.md` `## Design` does not say `Tool: none` → `Next: /design <slug>`, or `Next: /design` when there is no `DESIGN.md` yet. Add "or /tickets <slug> to build without a design".
-- Otherwise → `Next: /tickets <slug>`.
+- Otherwise → `Next: /tickets <slug>`. Add "or /build <slug> to build it as one ticket".
 - A revised feature that already has tickets → `Next: /tickets <slug>`, to bring them in line.
 - Enrolling only, nothing new planned: no `architecture.md` → `Next: /architect`, to describe the code's patterns before new work; otherwise `Next: /features <what it does>` when there is new work.

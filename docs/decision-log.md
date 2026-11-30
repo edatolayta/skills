@@ -234,3 +234,19 @@ The developer wanted each ticket to show plainly whether it is ready for the age
 - `blocked` stays derived: a `ready-for-agent` ticket is blocked while any `blocked_by` ticket is not done, and the build never starts one. Storing it would go stale whenever a blocker is signed off.
 - `## Your checklist` is renamed `## Human checklist`, to pair with `ready-for-human`. Only the developer ticks it, through `/next done <id>`.
 - The build ticks each Agent item as soon as that item works, never all at the end, so a stopped build resumes at the first unticked item and the developer can see progress in the file.
+
+## 24. Drafted `/build`, and building without tickets
+
+The developer wanted to be able to skip `/tickets`: architect → features → build, idea → features → build, or idea → build.
+
+**Decided:**
+- A build always has a ticket. When none exists, `/build <feature>` or `/build <what to build>` writes one without an interview, scoped from `feature.md` and `design.md`, else `idea.md`, else the text, and adds the index row if missing. Skipping `/tickets` skips the split and its interview, not the checklists, the Changes list or the status, because those are what let `/check`, the developer's sign-off, `/next` and a resumed session work.
+- That one ticket's Agent checklist alone meets the coverage rule a feature's tickets meet together. Work bigger than one build session is said in one line, with `/tickets` as the way to split, and the build carries on; ticking items as they land keeps it resumable.
+- How a ticket's sections are written (What to build, both checklists, coverage, `design`, `tdd`) moved from `/tickets` into `workflow-files`, since `/tickets` and `/build` both write tickets.
+- The gate lists every value and every choice two builders would make differently and needs a source for each in the docs or code. One without a source is asked in one interview round, saved under the ticket's `## Still to ask`, so `/next` suggesting `/build <id>` resumes it. Answers go into the doc that should have held them; "build anyway" records `Assumed:` in Notes. Steps that were skipped leave their decisions to this gate: idea → build with no `architecture.md` and no code asks the stack, structure and test runner and writes them to `architecture.md`.
+- `/build` stops on a ticket that is done, `ready-for-human` or blocked, and when the feature's tickets or design interview is unfinished, unless the developer says to build anyway.
+- A reopened ticket gets a `Fixed: <reason>` Agent item per reopen reason, built first, so the fix is ticked like any other item.
+- An item is ticked when proven, not when written. Problems outside the ticket become `Found:` notes, items that cannot work here `Stuck:` notes; neither is fixed or forced. A package not named in `architecture.md` or the ticket is a gate question.
+- `/build` ends with `Next: /check <id>` instead of running `/check` itself, so the review is a fresh pass, possibly on another model.
+- `/features`, `/next` and `/idea` now mention building without tickets on their Next lines.
+- `/build` uses the approved design files in `<home>/design/`, never the tool's current screen, since a screen edited after approval is `/design`'s to review. A screen with no file (the tool gave only a link, or the export is missing) is fetched read only from the tool when it is reachable and saved there; otherwise the gate asks: ⭐ connect the tool and build again, drop the file in, or build from Must match alone with `Assumed:` in Notes. A feature with no `design.md` is still built without asking, since design is optional.
