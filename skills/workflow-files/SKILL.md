@@ -104,8 +104,9 @@ Derived: a `todo` ticket is **ready** when every `blocked_by` ticket is `done`, 
 
 ## Lanes
 
-- **New app**: idea → architect → setup-agent → features → design (screens only) → tickets → build.
-- **Adopt an existing app**: setup-agent (reads the code, writes `## Workflow`) → features (lists existing ones as `existing`, links their docs) → then the feature lane for new work.
+- **New app**: idea → architect → features → design (screens only) → tickets → build.
+- **Adopt an existing app**: features (lists existing ones as `existing`, links their docs) → then the feature lane for new work.
+- **Agent setup** is optional in every lane: `/setup-agent` writes `AGENTS.md` when the developer wants agent rules, skills or tools, or homes outside `.workflow/`. Without it, the defaults above apply.
 - **Feature**: `/features <what it does>` adds the index row and `feature.md` → design if screens → tickets → build. Works in an existing app before full adoption.
 - **Tweak**: one ticket in the closest feature's home (or `misc`), both checklists, then build.
 - **Bug**: debug → bug ticket → developer signs off.

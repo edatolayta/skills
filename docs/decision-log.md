@@ -139,3 +139,16 @@ Reviewing the `/architect` draft raised two gaps: nothing stopped the agent aski
 **Decided:**
 - The default is code organised by feature with a thin data layer. `/architect` recommends a named style (CQRS, Clean, hexagonal, event-driven) only for a need the app states, because each adds layers agents must place code in. Choosing one is an ADR. In an existing app, the style the code follows is described with the rest.
 - No system diagram in `architecture.md` for now. It would mostly help the developer review, while agents read the text sections just as well, and a diagram goes stale whenever a part is added or removed. A one-diagram rule (only for three or more parts) was considered and set aside.
+
+## 16. Drafted `/setup-agent`, made optional
+
+The developer wanted agent setup to be optional: only for when they have specific rules for the agent.
+
+**Decided:**
+- `/setup-agent` leaves the lanes and can run at any time. Without it, every skill uses the default paths in `workflow-files` and the patterns in `architecture.md`. `/architect`, `/idea` and `/next` point to `/features` instead, mentioning `/setup-agent` only as an option.
+- It writes only the root `AGENTS.md`: commands found in the repo, at most a handful of must-follow rules (drafted from the code and `architecture.md`, plus the developer's own), installed skills to load before each kind of work, installed tools, links to `architecture.md` and `CONTEXT.md` instead of copies, and `## Workflow`. Every line is read in every session, so anything else is linked.
+- Commands are found, not asked. Test, lint and typecheck are run once to confirm them; nothing that changes data is run. Before the project exists, commands come from `architecture.md` and are marked unverified.
+- An existing `AGENTS.md` is added to, never reworded. In Claude Code, `CLAUDE.md` imports it with `@AGENTS.md`.
+- It never installs skills or tools. One the developer names that is not installed is recorded with a note to install it first.
+- Changing a `## Workflow` path moves nothing; existing homes stay where `index.md` says.
+- Because it is optional, it no longer creates the project. The first ticket is now the recommended owner of the Setup commands (open question 6).

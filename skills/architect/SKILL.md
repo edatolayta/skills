@@ -102,7 +102,7 @@ Once the Parked items for /architect are recorded here, delete them from `idea.m
 
 Name the files written and give the stack in one line, then finish as `interview` says. The Next line:
 
-- New app: `Next: /setup-agent`, to write `AGENTS.md` for this stack.
-- Repo with code and no `## Workflow` section in `AGENTS.md`, or any other revision that changed Stack, Structure or Patterns: `Next: /setup-agent`.
 - After a change from section 4: `Next: /setup-agent (then /features migrate-<slug>)` if `AGENTS.md` describes the old way, otherwise `Next: /features migrate-<slug>`.
+- A revision that changed Stack, Structure or Patterns, when `AGENTS.md` has a `## Workflow` section: `Next: /setup-agent`, to bring `AGENTS.md` in line.
+- New app, or a repo with code and no `index.md`: `Next: /features`, to list the features (run `/setup-agent` first only if you want agent rules or stack skills).
 - Otherwise: `Next: /features <what it does>` when a decision needs new work, else `Next: /next`.

@@ -2,7 +2,7 @@
 
 The decision record for this skill set. Read this before adding or changing a skill. When a decision changes, update this file in the same change.
 
-Status: design settled, six skills drafted (`workflow-files`, `next`, `idea`, `interview`, `glossary`, `architect`). Plugin name still open.
+Status: design settled, seven skills drafted (`workflow-files`, `next`, `idea`, `interview`, `glossary`, `architect`, `setup-agent`). Plugin name still open.
 
 ---
 
@@ -41,12 +41,14 @@ It is fully independent: no dependency on any other skill set, one install gets 
 
 | Lane | Path |
 |---|---|
-| New app | idea, architect, setup-agent, features, design (features with screens only), tickets, build |
-| Adopt an existing app | setup-agent (reads the code, writes the `## Workflow` section), features (lists current features as `existing`, links their docs), then the feature lane for new work |
+| New app | idea, architect, features, design (features with screens only), tickets, build |
+| Adopt an existing app | features (lists current features as `existing`, links their docs), then the feature lane for new work |
 | Feature | `/features <what it does>` adds the index row and `feature.md`, then design if it has screens, tickets, build. Works in an existing app before full adoption |
 | Tweak | one ticket in the closest feature home (or `misc`), both checklists, then build |
 | Bug | debug, which ends in a bug ticket; developer signs off |
 | Trivial (typo, a colour) | no workflow at all |
+
+`/setup-agent` is optional in every lane: run it when the developer wants rules every agent session follows, skills or tools loaded before coding, or feature homes outside `.workflow/`. Without it, every skill uses the default paths and the patterns in `architecture.md`.
 
 Rule of thumb: if you would want a checklist to review, make a ticket. If not, skip the workflow.
 
@@ -54,7 +56,7 @@ Rule of thumb: if you would want a checklist to review, make a ticket. If not, s
 
 1. **Idea.** Interview with suggested answers to define the app and its scope. Writes `.workflow/idea.md` and the glossary. No temp handoffs.
 2. **Architecture.** Stack, folder structure, patterns, best practices. Writes `architecture.md` and ADRs.
-3. **Agent setup.** `AGENTS.md` with orchestration rules (for example "load ponytail before coding"), stack specific skills (React Native patterns, mobile design patterns), and optional tools (graphify, qmd).
+3. **Agent setup** (optional, only when the developer has rules of their own). `AGENTS.md` with orchestration rules (for example "load ponytail before coding"), stack specific skills (React Native patterns, mobile design patterns), and optional tools (graphify, qmd).
 4. **Features.** The full feature overview, every feature described.
 5. **Design** (moved before tickets). For features with screens: design per feature, generated with Stitch. Moved earlier because UI tickets' checklists depend on the screens.
 6. **Tickets.** Each feature is split into tickets (roughly 3 to 5 per feature) with dependencies and both checklists. Checklists are always created; the developer never has to ask for them.
@@ -89,7 +91,7 @@ CONTEXT.md                one glossary for the app
 
 ### The `## Workflow` section in root `AGENTS.md`
 
-Agents read `AGENTS.md` at the start of every session anyway, so the "where things live" map costs nothing extra. `/setup-agent` writes it; every other skill reads it instead of assuming paths.
+Agents read `AGENTS.md` at the start of every session anyway, so the "where things live" map costs nothing extra. `/setup-agent` writes it when run; every other skill reads it, and uses the defaults below when it is missing. Changing a path moves nothing: existing homes stay where `index.md` says.
 
 ```markdown
 ## Workflow
@@ -165,8 +167,8 @@ Derived: a `todo` ticket is ready when every blocker is done, otherwise blocked.
 |---|---|---|
 | `/idea` | Interview the app idea (problem, users, core flows, v1 scope, constraints, done when); write `idea.md` and the glossary. Accepts a fill-in outline of the six topics so filled ones are not asked. Stack and screen talk is parked in `idea.md` for later steps, not decided. A single new capability for an existing app is sent to `/features` or `/tickets tweak` instead. Optional in a repo with code | **drafted** |
 | `/architect` | New app: interview shape, stack, data, services, structure, patterns, testing and deploy, fitted to `idea.md` constraints and the developer's familiar tools; record the create-project commands under Setup. Existing app: describe what the code does (by feature or by layer, one example path per pattern), link existing architecture docs, interview only new decisions. Topics v1 does not need (services, deploy) are skipped, not asked or invented. A named architecture style (CQRS, Clean, hexagonal, event-driven) only for a stated need, recorded as an ADR; otherwise code by feature with a thin data layer. Changing the architecture: interview the target and the move, write a superseding ADR, record the target plus where the old way still lives (`Moving from …`) until a `migrate-<slug>` feature moves the code. Writes `architecture.md` and cross-cutting ADRs (never for decisions only read from code). Never creates the project or writes `AGENTS.md` | **drafted** |
-| `/setup-agent` | Write `AGENTS.md` (stack, commands, conventions, skills to load before coding, `## Workflow`). In an existing app, find the existing per-feature docs folders and record that pattern. Offer stack skills and tools | not yet |
-| `/features [what it does]` | No argument: plan the full feature list into `index.md` and `feature.md` files; in an existing app, enroll current features as `existing` and link their docs. With an argument: add one feature after a short interview (intent, flows, done when, screens, depends on, where its home goes). In an existing app with no `index.md` yet, create it with just that row; the rest can be enrolled later | not yet |
+| `/setup-agent` | Optional. Write the root `AGENTS.md`: commands found in the repo (test, lint and typecheck run once to confirm), at most a handful of must-follow rules drafted from the code and `architecture.md` plus the developer's own, installed skills to load before each kind of work, installed tools and when to use them, links to `architecture.md` and `CONTEXT.md` instead of copies, and `## Workflow`. In an existing app, existing per-feature docs and ADR folders set the paths. Adds to an existing `AGENTS.md` without rewording it; in Claude Code, adds `@AGENTS.md` to `CLAUDE.md`. Never installs skills or tools, never creates the project, writes only the root file | **drafted** |
+| `/features [what it does]` | No argument: plan the full feature list into `index.md` and `feature.md` files; in an existing app, enroll current features as `existing` and link their docs. Without a `## Workflow` section, new homes follow the pattern of existing per-feature docs if the code has one. With an argument: add one feature after a short interview (intent, flows, done when, screens, depends on, where its home goes). In an existing app with no `index.md` yet, create it with just that row; the rest can be enrolled later | not yet |
 | `/design <feature>` | Screens for a feature, generated with Stitch; map screens to tickets | not yet |
 | `/tickets <feature>` | Split a feature into tickets with blocking edges and both checklists. `/tickets tweak` makes a single tweak ticket | not yet |
 | `/build <id>` | Gate first (stop if the ticket needs an undecided decision; record any assumption in Notes), optional test first, build, tick agent checklist, fill Changes, set `needs-review`. Runs `/check` at the end | not yet |
@@ -189,7 +191,6 @@ Derived: a `todo` ticket is ready when every blocker is done, otherwise blocked.
 - `/next` reads only each ticket's frontmatter, never full bodies, to stay cheap.
 - Split long docs into "what the builder needs" and "why we decided" so builds don't pay for history.
 - `/check` could optionally run on a different model than the one that wrote the code.
-- `/setup-agent` puts in `AGENTS.md` only what every session needs (commands, the few must-follow conventions) and links `architecture.md` for the rest, so the two never drift apart.
 
 ## 7. Naming and packaging
 
@@ -204,15 +205,15 @@ Derived: a `todo` ticket is ready when every blocker is done, otherwise blocked.
 
 1. Plugin name.
 2. In existing apps, should tickets inside the code tree be committed (team visibility) or gitignored (personal)? A team choice; the workflow never commits either way.
-3. Existing app code organised by feature vs by layer: by layer means `feature.md` lists paths across several folders, and `/setup-agent` should not write per-feature `AGENTS.md` files.
+3. Existing app code organised by feature vs by layer: by layer means `feature.md` lists paths across several folders. (`/setup-agent` writes only the root `AGENTS.md` either way.)
 4. How `/design` connects to Stitch (MCP server or manual export).
 5. Whether `/check` should run on a different model by default.
-6. Who creates a new app's project from the Setup commands in `architecture.md`: `/setup-agent` (recommended, so `AGENTS.md` is written from real code and working commands) or the first ticket.
+6. Who creates a new app's project from the Setup commands in `architecture.md`. Not `/setup-agent`, since it is optional. Recommended: the first ticket of the first feature, with "dev, test and lint commands run" on its agent checklist. Run before that, `/setup-agent` marks commands unverified.
 
 ## 9. Next steps
 
 1. Decide the plugin name.
-2. Draft the rest of the new app lane in order: `/setup-agent` (next), `/features`, then `/tickets` and `/build`.
-3. Try `/idea` then `/architect` on a real app idea to test `interview` and `glossary` early.
+2. Draft the rest of the new app lane in order: `/features` (next), then `/tickets` and `/build`.
+3. Try `/idea`, `/architect` and `/setup-agent` on a real app idea to test `interview` and `glossary` early.
 4. Draft the rest, then add the plugin manifest and README.
 5. Try the full flow on a real project, then the adopt lane on an existing one.

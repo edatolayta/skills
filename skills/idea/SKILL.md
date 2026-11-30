@@ -78,4 +78,4 @@ Add the settled terms to `CONTEXT.md` following `glossary`.
 Name the files written and list the v1 scope in a line or two, then finish as `interview` says. The Next line:
 
 - New app: `Next: /architect`, to pick a stack that fits the constraints.
-- Repo with code: `Next: /setup-agent` if `AGENTS.md` has no `## Workflow` section, otherwise `Next: /features`.
+- Repo with code: `Next: /features`.

@@ -11,7 +11,7 @@ Why each principle and skill exists, and what we chose not to do. The decisions 
 | Misalignment | The agent builds something other than what you meant | `interview`: questions in rounds, each with a recommended answer, before anything is built |
 | Lost context | A new session doesn't know what was decided or where things are | State in repo files at fixed paths; `## Workflow` map in `AGENTS.md` |
 | No sense of progress | After planning, unclear what to do next; across features, unclear where you are | Lanes, a `Next:` line on every skill, `/next` |
-| Guessed conventions | The agent invents patterns instead of following the repo's | `/setup-agent` writes `AGENTS.md` from the real code |
+| Guessed conventions | The agent invents patterns instead of following the repo's | `architecture.md` names one way per concern with an example path; optional `/setup-agent` adds the developer's own rules to `AGENTS.md` |
 | Invented decisions | Mid-build, the agent quietly picks a provider, data shape or behaviour nobody decided | `/build` gate |
 | Unproven work | Code "done" but never checked against what was asked | Agent checklist, `/check`, developer checklist, developer-only `done` |
 | Vocabulary drift | The same concept gets three names, the agent uses twenty words where one would do | `glossary` (`CONTEXT.md`) |
@@ -57,7 +57,7 @@ Why each principle and skill exists, and what we chose not to do. The decisions 
 |---|---|
 | `/idea` | The app needs a written definition the next session can read |
 | `/architect` | Stack and structure are decided once, on purpose, and recorded |
-| `/setup-agent` | The agent follows the repo's real conventions and loads the right skills before coding |
+| `/setup-agent` | Rules the developer wants in every session, and the right skills loaded before coding. Optional, because the workflow already runs on default paths and `architecture.md`; a step most runs would skip should not stand in the lane |
 | `/features` | A full overview before splitting into tickets, so order and dependencies make sense |
 | `/design` | Screens exist before UI tickets are written |
 | `/tickets` | Work comes in small, end-to-end slices, each with blockers and both checklists |
