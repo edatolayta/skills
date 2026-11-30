@@ -63,7 +63,7 @@ List every value the ticket must show, store or produce, and every choice two bu
 
 ## 5. Finish
 
-Run the full test suite, typecheck and lint (commands from `AGENTS.md`, else `architecture.md`). Fix what this ticket broke; report anything that was failing before.
+Run the full test suite, typecheck and lint (commands from `AGENTS.md`, else `architecture.md`). Fix what this ticket broke; note anything that was failing before as `Found: <what> failing before this ticket` under Notes, so `/check` can tell the two apart.
 
 Every Agent item ticked and nothing failing that this ticket caused → `status: ready-for-human`. Otherwise it stays `in-progress`.
 

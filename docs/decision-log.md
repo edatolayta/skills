@@ -273,3 +273,14 @@ The developer asked when they can check the tests, and whether Vitest has to be 
 - An Agent item proven by a test gets that test after the tick, file and test name: `- [x] <item> · otp.test.ts › keeps input on wrong code`. The rule lives in `workflow-files`, so it holds for `tdd: no` items proven by a test too.
 - `/check` will confirm each named test exists, proves its item and goes through a public interface.
 - Rejected: pausing for the developer's yes before each test is written. It would stall every build on dozens of small approvals, and the checklist already shows what will be tested.
+
+## 27. Drafted `/check`
+
+**Decided:**
+- `/check` judges from the files and the commands it runs, never from what a conversation says the build did, and says so when the same session built the ticket, since a fresh session reviews better. With no id it takes the `ready-for-human` ticket `/next` would name first.
+- It reads the ticket, every file in Changes and the docs the build was held to, never a git diff, as the design already rules out git as an input.
+- It runs the suite, typecheck and lint itself rather than trusting the build's report. To tell the ticket's failures from older ones, `/build` now records a test failing before the ticket as a `Found:` note, instead of only mentioning it in the report.
+- Five things are reviewed: the proof (each ticked item's named test exists, passes, would fail without the behaviour, uses the docs' values, goes through a public interface), the scope, the conventions, silent decisions (a value with no source and no `Assumed:` note) and real bugs. Style the conventions do not state is left out.
+- Findings are `must fix` or `consider`. This changes "reports only; never edits": a review left in chat would be lost with the session, breaking the rule that state lives in files. So findings are written under the ticket's Notes as `Check:` lines, a re-run replacing the earlier pass's, and `Check: clean` when there are none. Code, tests, checklists and docs are still never edited.
+- Any must fix ends with one question, ⭐ reopen. A yes writes a `Reopened:` line per finding and sets `ready-for-agent`, so `/build` turns them into `Fixed:` items with no change to `/build`. A no leaves the ticket `ready-for-human`: signing off stays the developer's call. Reopening was the developer's only through `/next`; `/check` now does it too, but only on the developer's yes.
+- Whether `/check` runs on a different model by default stays open.

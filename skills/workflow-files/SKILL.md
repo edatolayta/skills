@@ -88,7 +88,7 @@ End to end behavior from the user's view. For a bug: symptom, repro, root cause.
 Files touched, written by the build step. Review reads this list, not git.
 
 ## Notes
-Reopen reasons, assumptions made during build, open questions.
+Reopen reasons, assumptions made during build, open questions, and the review's `Check:` lines.
 ```
 
 Writing one, whichever step does it:
@@ -112,7 +112,7 @@ ready-for-agent → in-progress → ready-for-human → done
 
 | Stored status | Means | Set by | When |
 |---|---|---|---|
-| `ready-for-agent` | the agent's turn | tickets / debug step, or `/next` on reopen | created, or the developer sends it back |
+| `ready-for-agent` | the agent's turn | tickets / debug step, or `/next` or `/check` on reopen | created, or the developer sends it back |
 | `in-progress` | the agent is building it | build step | starts work |
 | `ready-for-human` | the developer's turn | build / debug step | every Agent checklist item ticked |
 | `done` | completed | developer only, via `/next done <id>` | every Human checklist item ticked |
