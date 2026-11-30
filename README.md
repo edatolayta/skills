@@ -4,7 +4,16 @@ An app development workflow for AI coding agents: idea, architecture, agent setu
 
 ## Install
 
-Claude Code, as a plugin (commands read `/edatolayta-skills:next`):
+The plugin installs from the `edatolayta` marketplace, which is this repo. Add the marketplace first, once per machine, then install the plugin. Running the install line alone fails with "not found in marketplace" or "Marketplace not found", because your agent doesn't know the marketplace yet.
+
+Claude Code, as a plugin (commands read `/edatolayta-skills:next`). From a terminal:
+
+```
+claude plugin marketplace add edatolayta/skills
+claude plugin install edatolayta-skills@edatolayta
+```
+
+Or inside a Claude Code session, run the two lines one at a time, then restart Claude Code:
 
 ```
 /plugin marketplace add edatolayta/skills
@@ -18,7 +27,7 @@ copilot plugin marketplace add edatolayta/skills
 copilot plugin install edatolayta-skills@edatolayta
 ```
 
-Any agent, as plain skills:
+Any agent, Codex included, as plain skills (no marketplace needed):
 
 ```
 npx skills add edatolayta/skills
