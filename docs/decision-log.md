@@ -110,3 +110,32 @@ Questions left open after round 3 could be missed: the report suggested `/archit
 - Each Open item keeps its Q number and recommendation and names the first step that needs it. That step asks it in round 1, writes the answer back to the original file, and the `Next:` line names it (`Next: /architect (asks Q14 first)`). Nothing blocks moving on, and nothing is silently skipped.
 - `/next` reads only the Open sections of the files the recommended step builds on, to stay cheap.
 - `/features <what it does>` adds one feature. In an existing app it works before full adoption, creating `index.md` with just that row.
+
+## 13. Drafted `/architect`
+
+**Decided:**
+- `/architect` decides how the app is built and nothing else: it never creates the project, installs packages, writes app code or `AGENTS.md`. A new app's create-project commands are recorded under `## Setup` in `architecture.md` for a later step to run.
+- Topics: shape, stack, data, services, structure, patterns, testing, deploy. Recommendations favour what the developer already builds with, then mainstream well documented tools, with the fewest moving parts v1 needs. Versions are checked with a docs or search tool, not from memory.
+- Every `idea.md` constraint must be met by a recorded choice or go to Open. A Later item that is costly to add without an early choice (offline, several organisations, several languages) is decided now.
+- Parked items for /architect in `idea.md` count as the developer's preference, and are deleted from `idea.md` once recorded.
+- Patterns record one way per concern, only where two agents would otherwise differ.
+- In an existing app it describes what the code does, links an existing architecture doc instead of rewriting it, and asks which pattern new code follows where the code has two. No ADRs for decisions only read from the code, since their trade-off is unknown.
+- `architecture.md` holds what a builder needs, with a few words of reason per choice; the longer why lives in cross-cutting ADRs.
+- Still open: who runs the Setup commands (`/setup-agent` recommended, or the first ticket).
+
+## 14. Unneeded topics and changing the architecture
+
+Reviewing the `/architect` draft raised two gaps: nothing stopped the agent asking about, or inventing, a service or deploy setup v1 does not need; and when the architecture changes, `architecture.md` could describe only the old way or the new one, never the move between them.
+
+**Decided:**
+- A topic v1 does not need is skipped: not asked, not filled with an invented choice.
+- Changing the architecture is part of `/architect`. It interviews the target and the move (recommended: new code switches now, old code moves feature by feature) and what must keep working meanwhile, and writes an ADR with the current way as Context, superseding any ADR that covered it.
+- During the move, `architecture.md` records the target as the rule plus a `Moving from` note saying where the old way still lives, so old code is never copied as the pattern. A later revision deletes the note once the migration feature is done.
+- The move itself is a feature, `migrate-<slug>`, ticketed like any other. `/architect` writes none of the code.
+- In an existing app with no `architecture.md`, a change describes only what it touches.
+
+## 15. Architecture styles and diagrams
+
+**Decided:**
+- The default is code organised by feature with a thin data layer. `/architect` recommends a named style (CQRS, Clean, hexagonal, event-driven) only for a need the app states, because each adds layers agents must place code in. Choosing one is an ADR. In an existing app, the style the code follows is described with the rest.
+- No system diagram in `architecture.md` for now. It would mostly help the developer review, while agents read the text sections just as well, and a diagram goes stale whenever a part is added or removed. A one-diagram rule (only for three or more parts) was considered and set aside.
