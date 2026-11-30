@@ -1,0 +1,66 @@
+---
+name: next
+description: Show where I am in the app workflow and what to do next. Use for status, where am I, what is next, or to sign off or reopen a ticket with /next done or /next reopen.
+---
+
+Follow the `workflow-files` skill for paths, ticket shape, and status rules. Load it first if it is not already loaded.
+
+Three forms:
+- `/next`: report (read only).
+- `/next done <id>`: the developer signs off a ticket.
+- `/next reopen <id> <reason>`: the developer sends a ticket back.
+
+## /next (read only)
+
+1. Find the control folder from the root `AGENTS.md` `## Workflow` section (default `.workflow`). If its `index.md` is missing:
+   - The repo has code (a package manifest or source tree) → report: "This repo isn't using the workflow yet. For a small change, make a tweak ticket with `/tickets tweak`. To adopt it, run `/setup-agent`." Then stop.
+   - Empty project → recommend the first missing of: `idea.md` → `/idea`, `architecture.md` → `/architect`, `AGENTS.md` → `/setup-agent`, else `/features`. Then stop.
+2. Read `index.md`.
+3. For each feature not `existing`, list `<home>/tickets/` and read only each ticket's frontmatter (stop at the closing `---`). Never read ticket bodies here. Include `.workflow/features/misc/tickets/` if present.
+4. Derive ready/blocked and feature progress. Flag: a home path that does not exist, a `blocked_by` id that does not exist, a dependency cycle, a ticket `in-progress` with every Agent checklist item ticked.
+5. Report in this shape, dropping empty sections:
+
+```
+## Where you are
+user        existing
+auth        3/4 done
+payouts     0/5 · no design yet
+
+## Waiting on you
+- auth-04 Logout flow (needs-review): run `/next done auth-04` after your checklist
+
+## In progress
+- payouts-01 Payout form
+
+## Ready now
+- payouts-02 Save payout (unblocks 2)
+
+## Blocked
+3 tickets, waiting on payouts-01 and payouts-02
+
+## Problems
+- payouts-05 blocked by billing-01, which does not exist
+
+Next: /build payouts-02 (unblocks the most tickets)
+```
+
+Pick Next in this order, first match wins:
+1. Anything needs-review → your sign-off (it unblocks others).
+2. Anything in-progress → `/build <id>` to resume.
+3. A ready ticket → `/build <id>`, preferring the one that unblocks the most, then the earliest index row.
+4. A feature with `Screens: yes` and no `design.md` → `/design <feature>`.
+5. A non-existing feature with no tickets → `/tickets <feature>`.
+6. Everything done → `/features` to plan more.
+
+## /next done <id>
+
+1. Find the ticket via the index's Home for its feature. If status is not `needs-review`, say so and ask whether to continue anyway.
+2. Show the Your checklist items and ask which passed (one question, all items).
+3. All passed → tick them, set `status: done`. Report which tickets just became ready.
+4. Any failed → tick the passed ones, set `status: in-progress`, add under Notes: `Reopened: <item>: <what the developer saw>`.
+
+## /next reopen <id> <reason>
+
+Set `status: in-progress`, add `Reopened: <reason>` under Notes. Report it.
+
+End every form with the Next line from `workflow-files`.

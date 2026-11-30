@@ -1,0 +1,213 @@
+# Workflow design
+
+The decision record for this skill set. Read this before adding or changing a skill. When a decision changes, update this file in the same change.
+
+Status: design settled, two skills drafted (`workflow-files`, `next`). Plugin name still open.
+
+---
+
+## 1. Goal
+
+One skill set for building apps with an AI coding agent, covering:
+
+- a **new app** from idea to shipped features,
+- an **existing app** adopting the workflow gradually,
+- **small changes and bugs** without the full ceremony.
+
+It is fully independent: no dependency on any other skill set, one install gets everything. Why each piece exists is in `rationale.md`.
+
+## 2. Problems it solves
+
+1. **No guidance between idea and build.** After an interview session it was unclear whether to make tickets or build right away. Fix: lanes (section 4) and a `Next:` line at the end of every skill.
+2. **No "where am I, what's next".** Fix: the `/next` skill, which reads the workflow files and recommends one next step.
+3. **Lost handoffs.** Notes passed between sessions were saved outside the repo (a temp folder), so the next session never found them. Fix: rule that anything the next step needs lives in the repo at a fixed path.
+
+## 3. Principles (decided)
+
+- **State lives in files in the repo**, at known paths. A fresh session continues from the files alone. Never in chat, never in a temp folder.
+- **No git writes, ever.** The workflow never commits, pushes, branches, checks out, stashes, resets, merges, tags or bisects. The developer reviews and commits. The workflow must work even with no git at all.
+- **Local files only** for tickets. No GitHub Issues or other tracker.
+- **Store facts, derive the rest.** `ready`, `blocked`, counts and feature progress are computed when read, never stored, so they cannot go stale.
+- **Only the developer marks a ticket `done`.**
+- **Never move or rewrite docs that existed before the workflow.** Link to them.
+- **Every question comes with a recommended answer.** The agent finds facts itself and only asks the developer for decisions.
+- **Every skill ends with one `Next:` line**: one command and a short reason.
+- **Every later step is a suggestion.** Lanes let small work skip whole stages.
+- **Lean skills.** Every line in a skill is paid on every run. State a rule once, in one place.
+
+## 4. Lanes
+
+| Lane | Path |
+|---|---|
+| New app | idea, architect, setup-agent, features, design (features with screens only), tickets, build |
+| Adopt an existing app | setup-agent (reads the code, writes the `## Workflow` section), features (lists current features as `existing`, links their docs), then the feature lane for new work |
+| Feature | add an index row, design if it has screens, tickets, build |
+| Tweak | one ticket in the closest feature home (or `misc`), both checklists, then build |
+| Bug | debug, which ends in a bug ticket; developer signs off |
+| Trivial (typo, a colour) | no workflow at all |
+
+Rule of thumb: if you would want a checklist to review, make a ticket. If not, skip the workflow.
+
+### The new app flow, step by step (the developer's original plan, with agreed changes)
+
+1. **Idea.** Interview with suggested answers to define the app and its scope. Writes `.workflow/idea.md` and the glossary. No temp handoffs.
+2. **Architecture.** Stack, folder structure, patterns, best practices. Writes `architecture.md` and ADRs.
+3. **Agent setup.** `AGENTS.md` with orchestration rules (for example "load ponytail before coding"), stack specific skills (React Native patterns, mobile design patterns), and optional tools (graphify, qmd).
+4. **Features.** The full feature overview, every feature described.
+5. **Design** (moved before tickets). For features with screens: design per feature, generated with Stitch. Moved earlier because UI tickets' checklists depend on the screens.
+6. **Tickets.** Each feature is split into tickets (roughly 3 to 5 per feature) with dependencies and both checklists. Checklists are always created; the developer never has to ask for them.
+7. **Build.** Test first is optional per ticket (`tdd: yes|no`). When on, each agent checklist item becomes a failing test, one at a time, then made to pass. Never all tests up front.
+8. **Verify.** The agent completes its checklist and moves the ticket to `needs-review`. The developer does their own checklist and signs off.
+9. **Next ticket.** Whatever the sign-off unblocked; `/next` shows it.
+
+## 5. Files and layout
+
+### Where things live
+
+A feature's docs live in its **home folder**. One central index records where each home is. A new app keeps homes inside `.workflow/`; an existing app can keep them inside the feature code (for example `src/features/user/docs/`), because big codebases are easier for developers when the docs sit beside the feature. Mixing is allowed.
+
+`.workflow/` is always the control folder, in both kinds of project.
+
+```
+AGENTS.md                 conventions, skills to load before coding, ## Workflow section
+CONTEXT.md                one glossary for the app
+.workflow/
+  index.md                every feature and where its home is
+  idea.md                 new apps (optional in existing ones)
+  architecture.md         decided (new app) or described from the code (existing app)
+  adr/                    decisions spanning more than one feature
+  features/misc/          home for tweaks and bugs with no feature
+<feature home>/           wherever index.md says
+  feature.md              overview, done when, links to existing docs and code paths
+  design.md               screens, Stitch links, which tickets use each screen
+  adr/                    decisions only this feature cares about
+  tickets/NN-<slug>.md
+```
+
+### The `## Workflow` section in root `AGENTS.md`
+
+Agents read `AGENTS.md` at the start of every session anyway, so the "where things live" map costs nothing extra. `/setup-agent` writes it; every other skill reads it instead of assuming paths.
+
+```markdown
+## Workflow
+- Control folder: .workflow
+- New feature homes: .workflow/features/<slug>     # or e.g. src/features/<slug>/docs
+- Cross-cutting ADRs: .workflow/adr                # or an existing path
+```
+
+### ADR rule
+
+A decision that touches one feature goes in that feature's home `adr/`. A decision that touches more than one goes in cross-cutting ADRs. Only write an ADR when the decision is hard to reverse, would surprise a future reader, and came from a real trade-off.
+
+### Glossary
+
+One `CONTEXT.md` at the root. Glossary only, no implementation detail. Per-feature glossaries only if a feature is a true domain area, not a flow.
+
+### `.workflow/index.md`
+
+```markdown
+| Feature | Home | Intent | Depends on | Screens | State |
+|---|---|---|---|---|---|
+| user | src/features/user/docs | Accounts and profiles | - | yes | existing |
+| payouts | .workflow/features/payouts | Weekly payouts | user | no | |
+```
+
+- Row order is build order. `Feature` is the slug used in ticket ids.
+- `Screens: yes` means the feature gets `design.md` before tickets.
+- `State: existing` marks a feature built before the workflow: shown as done, never ticketed, never suggested as work. It is the one stored state, because nothing in the tickets could reveal it.
+
+### Ticket file
+
+Id is `<feature>-<NN>` (for example `user-03`). Feature folders in real code can't be renamed to numbered folders, so ids use the slug.
+
+```markdown
+---
+id: user-03
+title: OTP verify screen
+type: feature           # feature | tweak | bug
+status: todo            # todo | in-progress | needs-review | done
+blocked_by: [user-01, auth-02]
+design: [otp-screen]
+tdd: yes
+---
+## What to build
+## Agent checklist
+## Your checklist
+## Changes        (files touched; written by build, read by check instead of a git diff)
+## Notes          (reopen reasons, assumptions, open questions)
+```
+
+A bug ticket's agent checklist always includes "Original repro now passes" and "Regression test passes".
+
+### Status lifecycle
+
+```
+todo → in-progress → needs-review → done
+```
+
+| Status | Set by | When |
+|---|---|---|
+| todo | tickets / debug | created |
+| in-progress | build | starts work, or reopened |
+| needs-review | build / debug | every agent checklist item ticked |
+| done | developer only, via `/next done <id>` | their checklist confirmed |
+
+Derived: a `todo` ticket is ready when every blocker is done, otherwise blocked.
+
+## 6. Skill set
+
+### Commands (typed by the developer)
+
+| Skill | Job | Draft |
+|---|---|---|
+| `/idea` | Interview the app idea; write `idea.md` and the glossary | not yet |
+| `/architect` | New app: interview the stack and structure. Existing app: describe architecture from the code, interview only new decisions. Writes `architecture.md`, ADRs | not yet |
+| `/setup-agent` | Write `AGENTS.md` (stack, commands, conventions, skills to load before coding, `## Workflow`). In an existing app, find the existing per-feature docs folders and record that pattern. Offer stack skills and tools | not yet, **next to draft** |
+| `/features` | Plan the full feature list into `index.md` and `feature.md` files. Existing app: enroll current features as `existing` and link their docs | not yet |
+| `/design <feature>` | Screens for a feature, generated with Stitch; map screens to tickets | not yet |
+| `/tickets <feature>` | Split a feature into tickets with blocking edges and both checklists. `/tickets tweak` makes a single tweak ticket | not yet |
+| `/build <id>` | Gate first (stop if the ticket needs an undecided decision; record any assumption in Notes), optional test first, build, tick agent checklist, fill Changes, set `needs-review`. Runs `/check` at the end | not yet |
+| `/check [id]` | Review the files in a ticket's Changes list against `AGENTS.md` conventions and against the ticket's checklist. Reports only; never edits | not yet |
+| `/debug` | Reproduce, narrow down, test one guess at a time, fix, add a regression test, then write a bug ticket in the right feature home. Asks before anything git-like | not yet |
+| `/next` | Where am I, what's next; `/next done <id>` to sign off, `/next reopen <id> <reason>` | **drafted** |
+
+### Shared rules (loaded by the agent, not typed)
+
+| Skill | Job | Draft |
+|---|---|---|
+| `workflow-files` | Paths, index, ticket format, statuses, lanes, Next line | **drafted** |
+| `interview` | Rounds of questions, each with a recommended answer; use the agent's clickable picker when available; look up facts instead of asking; stop when nothing is left open | not yet |
+| `glossary` | Maintain `CONTEXT.md` and write ADRs to the right folder by the ADR rule | not yet |
+| `test-first` | One failing test per agent checklist item, then make it pass; test behaviour through public interfaces | not yet |
+
+### Ideas to bring into specific skills
+
+- `/build` gate: list every value the ticket must produce or show; if the ticket, feature docs or `AGENTS.md` don't say where a value comes from, that is an unmade decision. Stop and ask, or (if the developer says build anyway) record the assumption in Notes.
+- `/next` reads only each ticket's frontmatter, never full bodies, to stay cheap.
+- Split long docs into "what the builder needs" and "why we decided" so builds don't pay for history.
+- `/check` could optionally run on a different model than the one that wrote the code.
+
+## 7. Naming and packaging
+
+- **Repo:** `skills` (install reads as `<user>/skills`). Use `<name>-skills` only if more sets are published later.
+- **Plugin name:** OPEN. It is the prefix on every command in Claude Code (`<name>:next`), so it should be short and distinctive.
+- **Avoid Claude Code built-in command names.** `/status` and `/review` are built in, which is why the status skill is `/next` and review is `/check`.
+- **Packaging:** a Claude Code plugin (`.claude-plugin/plugin.json` and a marketplace file) with skills under `skills/<name>/SKILL.md`. Also installable with `npx skills add <user>/skills` for other agents.
+- **No dependency** on any other plugin or skill set.
+- **Avoid running alongside another skill set with overlapping skills** (another TDD or interview skill), since similar skills compete to trigger on the same request.
+
+## 8. Open questions
+
+1. Plugin name.
+2. In existing apps, should tickets inside the code tree be committed (team visibility) or gitignored (personal)? A team choice; the workflow never commits either way.
+3. Existing app code organised by feature vs by layer: by layer means `feature.md` lists paths across several folders, and `/setup-agent` should not write per-feature `AGENTS.md` files.
+4. How `/design` connects to Stitch (MCP server or manual export).
+5. Whether `/check` should run on a different model by default.
+
+## 9. Next steps
+
+1. Decide the plugin name.
+2. Draft `/setup-agent`.
+3. Draft `interview`, then `/tickets` and `/build`.
+4. Draft the rest, then add the plugin manifest and README.
+5. Try the full flow on a real project, then the adopt lane on an existing one.
