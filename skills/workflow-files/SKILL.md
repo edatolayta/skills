@@ -101,7 +101,7 @@ Writing one, whichever step does it:
 - **`tdd`**: `yes` for behaviour a test can reach (rules, data, flows), `no` for layout-only, setup and config tickets, and `no` everywhere when the app has no test runner.
 - `CONTEXT.md` terms throughout.
 
-Every ticket has both checklists, always. Never ask whether to add them. The build step ticks each Agent item (`- [x]`) as soon as that item works, never all at the end, so a stopped build resumes at the first unticked item. Only the developer ticks Human items. A bug ticket's Agent checklist always includes `Original repro now passes` and `Regression test passes`.
+Every ticket has both checklists, always. Never ask whether to add them. The build step ticks each Agent item (`- [x]`) as soon as that item works, never all at the end, so a stopped build resumes at the first unticked item. An item proven by a test gets that test after it, file and test name, so the developer and `/check` can match each test to its item: `- [x] Wrong code shows "Code doesn't match" and keeps the input · otp.test.ts › keeps input on wrong code`. Only the developer ticks Human items. A bug ticket's Agent checklist always includes `Original repro now passes` and `Regression test passes`.
 
 ## Status
 

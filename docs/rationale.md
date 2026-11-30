@@ -67,7 +67,7 @@ Why each principle and skill exists, and what we chose not to do. The decisions 
 | `/next` | One place that answers "where am I" and "what now" |
 | `interview` | One consistent way of asking, reused by every planning skill |
 | `glossary` | One vocabulary across docs, code and conversation |
-| `test-first` | One failing test per checklist item, so tests prove the ticket |
+| `test-first` | One failing test per checklist item, so tests prove the ticket. Loaded by `/build`, not typed, because whether a ticket is test first is decided once, per ticket, in its `tdd` field, and a separate step would invite writing all tests before any code |
 
 ## What we chose not to do
 

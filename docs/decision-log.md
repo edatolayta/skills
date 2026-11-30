@@ -250,3 +250,26 @@ The developer wanted to be able to skip `/tickets`: architect → features → b
 - `/build` ends with `Next: /check <id>` instead of running `/check` itself, so the review is a fresh pass, possibly on another model.
 - `/features`, `/next` and `/idea` now mention building without tickets on their Next lines.
 - `/build` uses the approved design files in `<home>/design/`, never the tool's current screen, since a screen edited after approval is `/design`'s to review. A screen with no file (the tool gave only a link, or the export is missing) is fetched read only from the tool when it is reachable and saved there; otherwise the gate asks: ⭐ connect the tool and build again, drop the file in, or build from Must match alone with `Assumed:` in Notes. A feature with no `design.md` is still built without asking, since design is optional.
+
+## 25. Drafted `test-first`, and when it runs
+
+The developer asked whether test first should be its own step before the build, triggered by hand, or run automatically.
+
+**Decided:**
+- It runs automatically, inside `/build`, never as a command or a step before it. `/build` loads it for a ticket with `tdd: yes`; `/tickets` drafts that field (⭐ yes for behaviour a test reaches) and the developer can change it there, so the decision is made once, per ticket, where it can be read. A separate "write the tests" step was rejected: it would write every test before any code, which the design already ruled out ("Writing all tests first" in `rationale.md`), because tests written up front check imagined behaviour.
+- "Test first" means per Agent item: one failing test, then the code, then the next item. `/build` stays in charge of picking, ticking and Changes; `test-first` only says how one item is proven, so the two never disagree about state.
+- A test must fail on the missing behaviour, not on setup. One that passes before any code either found existing behaviour or checks nothing.
+- Tests go through public interfaces and fake only the edges (network, third parties, clock, randomness), so refactors keep them green.
+- Items a test cannot reach (tests pass, lint, a visual Must match line, a real device) are proven the `tdd: no` way, so a `tdd: yes` ticket with a screen still works.
+- A reopen's `Fixed:` reason and a bug's repro are each the first failing test, so `/debug` loads `test-first` for its regression test whatever the ticket's `tdd` says.
+- No working test command stops test-first with one question: ⭐ set the runner up in this ticket, or `tdd: no`.
+- Its description names `/build` and `/debug` as the callers, so it does not compete with general TDD skills for a developer's "do TDD" request.
+
+## 26. Each ticked item names its test
+
+The developer asked when they can check the tests, and whether Vitest has to be set up somewhere. The runner is already settled by `/architect` (Testing), or the `/build` gate when architect was skipped, and confirmed by the first ticket's Setup and by `/setup-agent`. The checkpoint before code is the Agent checklist, since each item becomes one test. What was missing was a way to see which test proves which item.
+
+**Decided:**
+- An Agent item proven by a test gets that test after the tick, file and test name: `- [x] <item> · otp.test.ts › keeps input on wrong code`. The rule lives in `workflow-files`, so it holds for `tdd: no` items proven by a test too.
+- `/check` will confirm each named test exists, proves its item and goes through a public interface.
+- Rejected: pausing for the developer's yes before each test is written. It would stall every build on dozens of small approvals, and the checklist already shows what will be tested.
