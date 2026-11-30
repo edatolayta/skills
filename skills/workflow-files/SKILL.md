@@ -1,6 +1,7 @@
 ---
 name: workflow-files
 description: Shared rules for the app workflow - feature homes, index, ticket format, statuses, lanes, and the Next line. Use whenever a workflow skill reads or writes features, tickets, or .workflow.
+user-invocable: false
 ---
 
 The single source of truth for where workflow state lives and what shape it has. Every workflow skill follows this; none redefines it.
@@ -103,6 +104,8 @@ Writing one, whichever step does it:
 
 Every ticket has both checklists, always. Never ask whether to add them. The build step ticks each Agent item (`- [x]`) as soon as that item works, never all at the end, so a stopped build resumes at the first unticked item. An item proven by a test gets that test after it, file and test name, so the developer and `/check` can match each test to its item: `- [x] Wrong code shows "Code doesn't match" and keeps the input · otp.test.ts › keeps input on wrong code`. Only the developer ticks Human items. A bug ticket's Agent checklist always includes `Original repro now passes` and `Regression test passes`.
 
+A `Found:` note stays open until a ticket takes it on: the step that writes that ticket appends ` → <new id>` to the note, so `/next` lists only the rest.
+
 ## Status
 
 ```
@@ -112,9 +115,9 @@ ready-for-agent → in-progress → ready-for-human → done
 
 | Stored status | Means | Set by | When |
 |---|---|---|---|
-| `ready-for-agent` | the agent's turn | tickets / fix step, or `/next` or `/check` on reopen | created, or the developer sends it back |
+| `ready-for-agent` | the agent's turn | tickets / bugfix step, or `/next` or `/check` on reopen | created, or the developer sends it back |
 | `in-progress` | the agent is building it | build step | starts work |
-| `ready-for-human` | the developer's turn | build / fix step | every Agent checklist item ticked |
+| `ready-for-human` | the developer's turn | build / bugfix step | every Agent checklist item ticked |
 | `done` | completed | developer only, via `/next done <id>` | every Human checklist item ticked |
 
 Derived: a `ready-for-agent` ticket is **blocked** while any `blocked_by` ticket is not `done`; the build step never starts a blocked ticket.
@@ -126,10 +129,21 @@ Derived: a `ready-for-agent` ticket is **blocked** while any `blocked_by` ticket
 - **Agent setup** is optional in every lane: `/setup-agent` writes `AGENTS.md` when the developer wants agent rules, skills or tools, or homes outside `.workflow/`. Without it, the defaults above apply.
 - **Feature**: `/features <what it does>` adds the index row and `feature.md` → design if screens (optional) → tickets → build. Works in an existing app before full adoption.
 - **Skipping tickets** (or more): `/build <feature>` or `/build <what to build>` writes the one ticket it needs, so idea → features → build, idea → build and architect → features → build all work. Planning steps skipped leave their decisions to the build's gate.
-- **Tweak**: one ticket in the closest feature's home (or `misc`), both checklists, then build.
-- **Bug**: `/fix` → bug ticket → developer signs off.
+- **Tweak**: one ticket in the closest feature's home (or `misc`), both checklists, then build. A refactor or dependency upgrade that keeps behaviour is a tweak too.
+- **Bug**: `/bugfix` → bug ticket → developer signs off.
 - **Trivial** (typo, a color): no workflow at all.
+
+## Reading and running
+
+Builds and reviews run once per ticket, so read only what the step needs:
+
+- `design.md`: only the sections of the ticket's `design:` screens. `<home>/design/`: the image first, an exported code file only for what the image does not show.
+- `architecture.md`: the sections the work touches (Structure, Patterns, Testing, and any other it names). ADRs: only those linked from what you read.
+- `CONTEXT.md`: search it for the terms the work uses once it is too long to skim.
+- Test, lint and typecheck: quiet or summary output; read the failures, not the passing list.
+
+Start `/build`, `/bugfix` and `/check` in a new session, or after clearing the context, when the current one already holds another ticket's work.
 
 ## Ending every skill
 
-End every workflow skill's report with exactly one line: `Next: /<command> <arg>`, then a short reason. If the next step is the developer's (signing off a ticket), say so instead of naming a command.
+End every workflow skill's report with exactly one line: `Next: /<command> <arg>`, then a short reason. Write the command the way this agent invokes skills (for example `$build` in Codex, `/edatolayta-skills:build` in the Claude Code plugin). If the next step is the developer's (signing off a ticket), say so instead of naming a command.

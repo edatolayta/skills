@@ -3,7 +3,7 @@ name: next
 description: Show where I am in the app workflow and what to do next. Use for status, where am I, what is next, or to sign off or reopen a ticket with /next done or /next reopen.
 ---
 
-Follow the `workflow-files` skill for paths, ticket shape, and status rules. Load it first if it is not already loaded.
+Follow the `workflow-files` skill for paths, ticket shape, and status rules. Load it first if it is not already loaded. Skills in this set sit side by side: where one cannot be loaded by name, read `../<name>/SKILL.md`.
 
 Three forms:
 - `/next`: report (read only).
@@ -15,8 +15,8 @@ Three forms:
 1. Find the control folder from the root `AGENTS.md` `## Workflow` section (default `.workflow`). If its `index.md` is missing:
    - The repo has code (a package manifest or source tree) → report: "This repo isn't using the workflow yet. For a new feature, run `/features <what it does>`. For a small change, make a tweak ticket with `/tickets tweak`. To enroll its current features, run `/features`." Then stop.
    - Empty project → recommend the first of these that is missing or still has a `## Still to ask` section (an unfinished interview): `idea.md` → `/idea`, `architecture.md` → `/architect`, else `/features`. An `AGENTS.md` with `## Still to ask` comes first → `/setup-agent`. Then stop.
-2. Read `index.md`. If it has `## Still to ask`, a features or tickets interview is unfinished: recommend its first `Resume with` command before anything else. Then search `DESIGN.md` and each `design.md` for a `## Still to ask` line (search, don't read them): an unfinished design interview → `/design` or `/design <feature>`.
-3. For each feature, list `<home>/tickets/` if it exists (an `existing` feature has only tweak and bug tickets) and read only each ticket's frontmatter (stop at the closing `---`). Never read ticket bodies here. Include `.workflow/features/misc/tickets/` if present.
+2. Read `index.md`. If it has `## Still to ask`, a features or tickets interview is unfinished: recommend its first `Resume with` command before anything else. Then search `idea.md`, `architecture.md`, `AGENTS.md`, `DESIGN.md` and each `design.md` for a `## Still to ask` line (search, don't read them): an unfinished interview → `/idea`, `/architect`, `/setup-agent`, `/design` or `/design <feature>`.
+3. For each feature, search `<home>/tickets/` if it exists (an `existing` feature has only tweak and bug tickets), plus `.workflow/features/misc/tickets/`, instead of opening each ticket: only the frontmatter fields `id`, `title`, `type`, `status`, `blocked_by`, and the lines holding `Found:`, `Stuck:` or `## Still to ask`. Never read ticket bodies here.
 4. Derive blocked and feature progress. Flag: a home path that does not exist, a `blocked_by` id that does not exist, a dependency cycle, a ticket `in-progress` with every Agent checklist item ticked.
 5. Report in this shape, dropping empty sections:
 
@@ -30,10 +30,14 @@ payouts     0/5 · no design yet
 - auth-04 Logout flow (ready-for-human): run `/next done auth-04` after its Human checklist
 
 ## In progress
-- payouts-01 Payout form
+- payouts-01 Payout form · Stuck: needs the bank sandbox key
 
 ## Ready now
 - payouts-02 Save payout (unblocks 2)
+- payouts-03 Payout history (answers 2 questions first)
+
+## Found
+- auth-03: logout leaves the session cookie
 
 ## Blocked
 3 tickets, waiting on payouts-01 and payouts-02
@@ -46,11 +50,14 @@ Next: /build payouts-02 (unblocks the most tickets)
 
 Pick Next in this order, first match wins:
 1. Anything ready-for-human → your sign-off (it unblocks others).
-2. Anything in-progress → `/build <id>` to resume (`/fix <id>` for a `type: bug` ticket, here and in 3).
+2. Anything in-progress → `/build <id>` to resume (`/bugfix <id>` for a `type: bug` ticket, here and in 3).
 3. A ready-for-agent ticket that is not blocked → `/build <id>`, preferring the one that unblocks the most, then the earliest index row.
 4. A feature with `Screens: yes`, no `design.md` and no tickets, unless `architecture.md` `## Design` says `Tool: none` → `/design <feature>`, or `/design` first if there is no `DESIGN.md`. Add "or /tickets <feature> to build without a design". A feature with tickets and no `design.md` skipped design; never suggest it.
 5. A non-existing feature with no tickets → `/tickets <feature>`. Add "or /build <feature> to build it as one ticket".
-6. Everything done → `/features` to plan more.
+6. A `Found:` note with no ` → <id>` → `/bugfix <what's wrong>` for a defect, `/tickets tweak <what changes>` for missing work.
+7. Everything done → list `idea.md` Done when for the developer to confirm v1 works, then `/features` to plan more.
+
+Found lists only notes with no ` → <id>`; Stuck shows the reason beside its ticket.
 
 ## /next done <id>
 

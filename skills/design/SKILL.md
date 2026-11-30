@@ -1,9 +1,9 @@
 ---
 name: design
-description: Set the app's look once with /design - first the design tool and its project, then brand, theme and components in a root DESIGN.md (the open DESIGN.md format Stitch and coding agents read) - or design screens with /design <feature> or /design all into each feature's design.md, generated in the design tool through its MCP server only after the developer says yes, read from screens the developer made, or written as text, then checked against the feature before approval. Use after /features for features with screens, to choose or connect a design tool such as Stitch or Figma, to set or describe brand and theme, to generate screens for one feature or every feature, to review screens the developer made, to bring design.md in line after screens changed, or to resume an unfinished design interview.
+description: Set the app's look once with /design (design tool, project, and brand and theme in a root DESIGN.md), or design screens with /design <feature> or /design all into each feature's design.md, generated in a tool such as Stitch or Figma, read from the developer's own screens, or written as text, and checked against the feature before approval. Use after /features for features with screens, to choose or connect a design tool, to set brand and theme, to generate or review screens, to bring design.md in line after screens changed, or to resume an unfinished design interview.
 ---
 
-Load `workflow-files` (paths, Next line), `interview` (how to ask and save) and `glossary` (CONTEXT.md) first if they are not loaded.
+Load `workflow-files` (paths, Next line), `interview` (how to ask and save) and `glossary` (CONTEXT.md) first if they are not loaded. Skills in this set sit side by side: where one cannot be loaded by name, read `../<name>/SKILL.md`.
 
 This step decides what the user sees: the app's look once, then each feature's screens. It makes screens in the design tool, but never writes app code, tickets or checklists. `/tickets` turns screens into checklist items and `/build` implements them.
 

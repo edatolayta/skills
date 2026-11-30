@@ -1,6 +1,7 @@
 ---
 name: interview
 description: Shared rules for interviewing the developer - draft answers first, ask only what matters in two or three numbered rounds, each question with a recommended answer, saved to the repo after every round. Use whenever a workflow skill needs decisions from the developer.
+user-invocable: false
 ---
 
 How every workflow skill asks the developer for decisions. The calling skill names the topics and the file the answers go in; this skill says how to ask.

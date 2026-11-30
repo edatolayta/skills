@@ -3,7 +3,7 @@ name: architect
 description: Decide or describe the app's architecture - stack, data, folder structure, patterns, testing and deploy - and write it to .workflow/architecture.md, with ADRs for the hard-to-reverse choices. Use after /idea on a new app, to describe an existing app's architecture from its code, when a new cross-cutting technical decision comes up (a database, a backend, a sign-in provider), to change the current architecture (replace a framework, database, layout or pattern), or to resume an unfinished architecture interview.
 ---
 
-Load `workflow-files` (paths, Next line), `interview` (how to ask and save) and `glossary` (ADRs) first if they are not loaded.
+Load `workflow-files` (paths, Next line), `interview` (how to ask and save) and `glossary` (ADRs) first if they are not loaded. Skills in this set sit side by side: where one cannot be loaded by name, read `../<name>/SKILL.md`.
 
 This step decides how the app is built: the stack, where code goes, and the one way to do each recurring thing. It does not create the project, install packages, write app code or `AGENTS.md`, list features or design screens. Later steps do that.
 

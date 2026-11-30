@@ -3,7 +3,7 @@ name: build
 description: Build one ticket into working code with /build <id>, ticking each Agent checklist item as it works and moving the ticket to ready-for-human, or build without tickets with /build <feature> or /build <what to build>, which writes the one ticket the build needs first. Use to build or resume a ticket, to fix a reopened ticket, to build a feature straight from feature.md without splitting it, to build straight from idea.md or a description without planning features, or to answer the questions a stopped build asked.
 ---
 
-Load `workflow-files` (paths, ticket format, statuses, Next line) and `interview` (how to ask and save) first if they are not loaded, and `test-first` before building a `tdd: yes` ticket.
+Load `workflow-files` (paths, ticket format, statuses, Next line) and `interview` (how to ask and save) first if they are not loaded, and `test-first` before building a `tdd: yes` ticket. Skills in this set sit side by side: where one cannot be loaded by name, read `../<name>/SKILL.md`.
 
 This step turns one ticket into working, tested code. It never invents a decision, never builds outside the ticket, never ticks a Human item and never marks a ticket `done`.
 
@@ -20,7 +20,7 @@ Forms:
 - Blocked (a `blocked_by` ticket not `done`) → stop with `Next: /build <blocker>`, or the developer's sign-off when the blocker is `ready-for-human`.
 - `index.md` `## Still to ask` has a `Resume with:` line for this feature → its tickets or scope are not settled. Stop with that command, unless the developer says to build anyway.
 - A `design:` screen's `design.md` has `## Still to ask` → stop with `Next: /design <feature>`, unless the developer says to build without it.
-- `type: bug` → bugs are fixed from their root cause: `Next: /fix <id>`.
+- `type: bug` → bugs are fixed from their root cause: `Next: /bugfix <id>`.
 - A feature with `State: existing` and no ticket for this work → not built from here: `Next: /tickets tweak <what changes>`.
 - A feature whose tickets are all blocked, `ready-for-human` or `done` → nothing to build: `Next: /next`.
 
@@ -37,7 +37,7 @@ Write the ticket before the gate, so the developer can read it.
 
 ## 3. Gate
 
-Read the ticket, `feature.md`, the `design:` screens in `design.md` and their files in `<home>/design/`, `DESIGN.md`, `architecture.md`, `AGENTS.md`, `CONTEXT.md`, and the ADRs they link. Open items needed by /build go into this round.
+Read the ticket, `feature.md`, the `design:` screens in `design.md` and their files in `<home>/design/`, `DESIGN.md`, `architecture.md`, `AGENTS.md`, `CONTEXT.md`, and the ADRs they link, as Reading and running in `workflow-files` says. Open items needed by /build go into this round.
 
 List every value the ticket must show, store or produce, and every choice two builders would make differently: a provider, a package, a data shape, a limit, copy, what happens on failure. Each needs a source: those files, an ADR, or existing code that already does it. One without a source is an unmade decision: ask it, following `interview`, in one round with a ⭐ answer. Never guess it silently.
 
@@ -57,7 +57,7 @@ List every value the ticket must show, store or produce, and every choice two bu
 - Tick an item (`- [x]`) the moment it is proven, not when the code is written. Add every file created or changed to Changes as you go, with a few words each.
 - Code follows `architecture.md` Structure and Patterns (the new way where it says `Moving from`), then the nearest existing code. Names use `CONTEXT.md` terms.
 - Screens: Must match lines are checklist items. Exported images and code from the design tool are reference only; the code follows `architecture.md` and `DESIGN.md`. Build from the files in `<home>/design/`, the approved version, never from the tool's current screen. No `design.md` → build from `feature.md` and `DESIGN.md`, else the UI library's defaults and the app's existing screens. The first UI ticket in a new app with no theme file creates it from `DESIGN.md` tokens.
-- Only what the ticket asks. Nothing under Not doing. Something else broken or missing → leave it, note `Found: <what>` under Notes, and name it in the report as a `/tickets tweak` or `/fix`.
+- Only what the ticket asks. Nothing under Not doing. Something else broken or missing → leave it, note `Found: <what>` under Notes, and name it in the report as a `/tickets tweak` or `/bugfix`.
 - A decision the gate missed comes up → stop that item and ask it as the gate does.
 - An item that cannot be made to work here (a service down, a device needed, a key missing) → leave it unticked, note `Stuck: <item>: <why>`, and carry on with the rest.
 - Never install a package `architecture.md` or the ticket does not name; that is a gate question. Never run deploys, migrations against shared data, or anything that leaves the machine without a yes.

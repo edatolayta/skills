@@ -63,7 +63,7 @@ Why each principle and skill exists, and what we chose not to do. The decisions 
 | `/tickets` | Work comes in small, end-to-end slices, each with blockers and both checklists |
 | `/build` | One ticket at a time, gated against unmade decisions, test first when wanted. It writes its own ticket when `/tickets` was skipped, because the checklists, the Changes list and the status are what make the work provable, reviewable and resumable |
 | `/check` | A separate review pass, against conventions and against the ticket. A builder grading its own work trusts its own story, so the review judges from files and commands alone. Its findings go in the ticket, because a review left in chat is lost with the session |
-| `/fix` | Find the root cause from a reproduction, not a guess, and leave a regression test. The bug ticket is written as soon as the bug is reproduced and every guess is recorded, because debugging is the work most likely to be cut off mid-way |
+| `/bugfix` | Find the root cause from a reproduction, not a guess, and leave a regression test. The bug ticket is written as soon as the bug is reproduced and every guess is recorded, because debugging is the work most likely to be cut off mid-way |
 | `/next` | One place that answers "where am I" and "what now" |
 | `interview` | One consistent way of asking, reused by every planning skill |
 | `glossary` | One vocabulary across docs, code and conversation |

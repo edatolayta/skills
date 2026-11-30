@@ -3,7 +3,7 @@ name: check
 description: Review a built ticket with /check <id> in a fresh pass - its Changes against AGENTS.md conventions, architecture.md and the design, and every ticked Agent item against the test that proves it - then save the findings in the ticket and, on the developer's yes, reopen it. Use after /build moves a ticket to ready-for-human, before signing it off with /next done, or to review a ticket again after a rebuild.
 ---
 
-Load `workflow-files` (paths, ticket format, statuses, Next line) first if it is not loaded.
+Load `workflow-files` (paths, ticket format, statuses, Next line) first if it is not loaded. Skills in this set sit side by side: where one cannot be loaded by name, read `../<name>/SKILL.md`.
 
 This step is a second pair of eyes between the build and the developer's sign-off. It never edits code, tests, checklists or docs, never ticks an item and never marks a ticket `done`. It writes only `Check:` lines in the ticket's Notes and, on the developer's yes, reopens it.
 
@@ -17,7 +17,7 @@ Judge from the files and the commands you run, never from what a conversation sa
 ## 2. Read
 
 - The ticket in full, and every file in Changes in full.
-- What the build was held to: `feature.md`, the `design:` screens in `design.md` and their files in `<home>/design/`, `DESIGN.md`, `architecture.md`, `AGENTS.md`, `CONTEXT.md` and the ADRs they link.
+- What the build was held to: `feature.md`, the `design:` screens in `design.md` and their files in `<home>/design/`, `DESIGN.md`, `architecture.md`, `AGENTS.md`, `CONTEXT.md` and the ADRs they link, as Reading and running in `workflow-files` says.
 
 ## 3. Run
 

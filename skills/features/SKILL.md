@@ -3,7 +3,7 @@ name: features
 description: Plan the app's features into .workflow/index.md and a feature.md per feature, or add or revise one feature with /features <what it does>. Use after /architect on a new app, to enroll an existing app's current features, to add a new feature (including a migrate-<slug> feature after an architecture change), to revise a feature's scope or the build order, or to resume an unfinished features interview.
 ---
 
-Load `workflow-files` (paths, index, Next line), `interview` (how to ask and save) and `glossary` (CONTEXT.md, ADRs) first if they are not loaded.
+Load `workflow-files` (paths, index, Next line), `interview` (how to ask and save) and `glossary` (CONTEXT.md, ADRs) first if they are not loaded. Skills in this set sit side by side: where one cannot be loaded by name, read `../<name>/SKILL.md`.
 
 This step decides what gets built, in what order, and what "done" means for each feature. It does not design screens, write tickets or write code. Later steps do that.
 

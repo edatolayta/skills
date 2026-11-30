@@ -3,15 +3,15 @@ name: setup-agent
 description: Optional step that writes the root AGENTS.md - commands, the developer's must-follow rules, skills to load before coding, tools, and the ## Workflow map of where workflow files live. Use when the developer wants rules every agent session follows, wants stack skills or tools loaded before coding, wants feature docs kept somewhere other than .workflow, after /architect changed something AGENTS.md describes, or to resume an unfinished agent setup.
 ---
 
-Load `workflow-files` (paths, Next line) and `interview` (how to ask and save) first if they are not loaded.
+Load `workflow-files` (paths, Next line) and `interview` (how to ask and save) first if they are not loaded. Skills in this set sit side by side: where one cannot be loaded by name, read `../<name>/SKILL.md`.
 
-This step is optional. Without it, every skill uses the default paths in `workflow-files` and the patterns in `architecture.md`. It writes `AGENTS.md` and the `CLAUDE.md` import, nothing else: it does not create the project, install anything, or change decisions in `architecture.md`.
+This step is optional. Without it, every skill uses the default paths in `workflow-files` and the patterns in `architecture.md`. It writes `AGENTS.md` and its import into the agent's own instruction file, nothing else: it does not create the project, install anything, or change decisions in `architecture.md`.
 
 ## 1. Gather before asking
 
 - `AGENTS.md` has `## Still to ask` → resume the interview from it, following `interview`.
 - `AGENTS.md` has `## Workflow` → this is a revision. Re-check commands, paths and skill names against the repo and fix what drifted, including anything that still describes an old way `architecture.md` has replaced. Interview only what the developer wants to change.
-- Read every agent instruction file already in the repo (`AGENTS.md`, `CLAUDE.md`, `.cursor/rules/`, `.github/copilot-instructions.md`, nested `AGENTS.md`), `architecture.md`, and its Parked items for /setup-agent.
+- Read every agent instruction file already in the repo (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/`, `.github/copilot-instructions.md`, nested `AGENTS.md`), `architecture.md`, and its Parked items for /setup-agent.
 - **Commands**: find dev, build, test (all, and one file), lint, format and typecheck in manifests, scripts and CI config. No project yet → take them from `architecture.md` and mark them unverified.
 - **Where things live**, existing app only: existing per-feature docs folders (for example `src/features/*/docs`) set the pattern for new feature homes; an existing ADR folder becomes the cross-cutting ADR path. Otherwise keep the defaults.
 - **Skills**: from the skills installed in this session, pick the ones that fit the stack or a kind of work (UI, a framework, testing). Leave out this workflow's own skills; they load themselves.
@@ -60,7 +60,7 @@ Every line of `AGENTS.md` is read in every session. Put in only what every sessi
 - A skill or tool the developer names that is not installed is recorded with a note that it must be installed first. Never install or download skills or tools yourself.
 - Changing a `## Workflow` path moves nothing. Existing feature homes stay where `index.md` says; only new ones follow the new path.
 - Write only the root `AGENTS.md`. Leave nested agent files as they are.
-- Claude Code reads `CLAUDE.md`, not `AGENTS.md`. When running in Claude Code: no `CLAUDE.md` → create it with the single line `@AGENTS.md`; a `CLAUDE.md` that does not import it → add `@AGENTS.md` as its first line.
+- Codex, Copilot and Cursor read `AGENTS.md` themselves. An agent that reads its own file instead (Claude Code `CLAUDE.md`, Gemini CLI `GEMINI.md`) gets an import of it: no such file → create it with the single line `@AGENTS.md`; one that does not import it → add `@AGENTS.md` as its first line.
 - Once Parked items for /setup-agent are recorded, delete them from `architecture.md`.
 
 ## 4. Report

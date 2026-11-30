@@ -3,7 +3,7 @@ name: idea
 description: Interview the developer about an app idea and write it to .workflow/idea.md, with settled terms in CONTEXT.md. Use when starting a new app, defining what an app is for and what v1 includes, revising the app's idea or scope, or resuming an unfinished idea interview.
 ---
 
-Load `workflow-files` (paths, Next line), `interview` (how to ask and save) and `glossary` (CONTEXT.md) first if they are not loaded.
+Load `workflow-files` (paths, Next line), `interview` (how to ask and save) and `glossary` (CONTEXT.md) first if they are not loaded. Skills in this set sit side by side: where one cannot be loaded by name, read `../<name>/SKILL.md`.
 
 This step decides what the whole app is and what v1 includes. It does not pick a stack, plan features in detail or design screens. Later steps do that.
 

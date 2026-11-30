@@ -306,3 +306,16 @@ The developer weighed a product name (`docket`) against their account name. `wor
 - No `version` in `plugin.json` while the set is a work in progress.
 - The repo stays `skills`.
 - Open question 1 is closed.
+
+## 30. Review for other agents, token cost and coverage
+
+A review asked three things: does the set work in Codex, Copilot and other agents; where does token use grow; what is missing.
+
+**Decided:**
+- Any agent that reads `SKILL.md` is a target, not only Claude Code. A skill loads another by name and gives its file, `../<name>/SKILL.md`, because Codex and Copilot load skills by description and have no tool to load one by name. `Next:` lines use the agent's own way of invoking a skill (`$build` in Codex). `/setup-agent` imports `AGENTS.md` into whatever file the agent reads instead (`CLAUDE.md`, `GEMINI.md`). The shared skills are `user-invocable: false`.
+- The bug skill is renamed `/bugfix`, reversing entry 28: VS Code Copilot Chat ships a built-in `/fix`. `/bug` was ruled out as a Claude Code built-in, `/debug` as before.
+- The skill text is cheap (3 to 7k tokens per command). What grows is what builds and reviews read, twice per ticket. `workflow-files` gains Reading and running: only the ticket's screen sections, the design image before exported code, only the `architecture.md` sections the work touches, quiet test output, and a new session per ticket.
+- `/next` searches ticket files instead of opening them, lists open `Found:` notes (a ticket that takes one on appends ` → <id>`) and `Stuck:` reasons, finds unfinished interviews in every workflow file, and asks the developer to confirm `idea.md` Done when once everything is done.
+- A refactor or dependency upgrade that keeps behaviour is a tweak whose existing tests must pass unchanged.
+- Left open in `design.md`: a spike lane, removing a built feature, monorepos, release and deploy, test fixtures for the skills, a format version.
+

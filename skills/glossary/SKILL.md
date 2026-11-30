@@ -1,9 +1,10 @@
 ---
 name: glossary
 description: Shared rules for the app's vocabulary and decision records - keep CONTEXT.md as the one glossary and write ADRs to the right folder. Use whenever a workflow skill settles a domain term or a decision worth recording.
+user-invocable: false
 ---
 
-Follow `workflow-files` for where `CONTEXT.md` and the `adr/` folders live. Load it first if it is not already loaded.
+Follow `workflow-files` for where `CONTEXT.md` and the `adr/` folders live. Load it first if it is not already loaded. Skills in this set sit side by side: where one cannot be loaded by name, read `../<name>/SKILL.md`.
 
 ## CONTEXT.md
 

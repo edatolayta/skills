@@ -1,11 +1,12 @@
 ---
 name: test-first
-description: Shared rules for building a workflow ticket test first - one failing test per Agent checklist item, then the least code that passes it, testing behaviour through public interfaces. Loaded by /build for a tdd yes ticket and by /fix for a bug's repro; not typed by the developer.
+description: Shared rules for building a workflow ticket test first - one failing test per Agent checklist item, then the least code that passes it, testing behaviour through public interfaces. Loaded by /build for a tdd yes ticket and by /bugfix for a bug's repro; not typed by the developer.
+user-invocable: false
 ---
 
-Load `workflow-files` first if it is not loaded.
+Load `workflow-files` first if it is not loaded. Skills in this set sit side by side: where one cannot be loaded by name, read `../<name>/SKILL.md`.
 
-`/build` loads this for a `tdd: yes` ticket, `/fix` for a bug, and the caller stays in charge: it picks the item, ticks it, fills Changes and writes notes. This skill says how one item gets proven. The ticket's `tdd` field is the only switch; the developer changes it in the ticket, never by being asked here.
+`/build` loads this for a `tdd: yes` ticket, `/bugfix` for a bug, and the caller stays in charge: it picks the item, ticks it, fills Changes and writes notes. This skill says how one item gets proven. The ticket's `tdd` field is the only switch; the developer changes it in the ticket, never by being asked here.
 
 ## Before the first item
 

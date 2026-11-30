@@ -3,7 +3,7 @@ name: tickets
 description: Split a feature into tickets with blockers and both checklists with /tickets <feature>, or make one small-change ticket with /tickets tweak <what changes>. Use after /features or /design, to ticket a feature with or without a design, to bring a feature's tickets in line after feature.md or design.md changed, for a small change to an existing or new app (a field, a label, a rule), or to resume an unfinished tickets interview.
 ---
 
-Load `workflow-files` (paths, ticket format, statuses, Next line) and `interview` (how to ask and save) first if they are not loaded.
+Load `workflow-files` (paths, ticket format, statuses, Next line) and `interview` (how to ask and save) first if they are not loaded. Skills in this set sit side by side: where one cannot be loaded by name, read `../<name>/SKILL.md`.
 
 This step turns a feature into work the build step can pick up one ticket at a time. It writes ticket files and never writes app code or tests.
 
@@ -62,6 +62,7 @@ The feature already has tickets (`feature.md` or `design.md` changed): compare e
 - More than one ticket of work, or a new flow → not a tweak. Stop with `Next: /features <what it does>`.
 - Home: the feature whose code or flows the change touches, `existing` ones included. None fits → `misc` (id `misc-NN`). No `index.md` → create it, with a row for that feature as `/features` would enroll it (`State: existing`), and nothing else.
 - `type: tweak`, `blocked_by` only on tickets not yet done, both checklists as section 3 says. Ask only where a wrong guess changes what gets built; usually nothing.
+- A refactor or dependency upgrade that keeps behaviour: its Agent items are the change itself and the existing tests still passing unchanged, `tdd: no`. No tests cover the code it touches → an item to add them first, so the refactor has something to keep green.
 - The change contradicts a Rule in `feature.md` or a Must match line in `design.md` → update that line in the same step, so the docs match the build, and say so in the report.
 
 ## 7. Report

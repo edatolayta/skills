@@ -1,6 +1,6 @@
 {
   "name": "edatolayta-skills",
-  "description": "An app development workflow for AI coding agents: idea, architecture, features, design, tickets, build, check and fix, with all state kept in local files in your repo.",
+  "description": "An app development workflow for AI coding agents: idea, architecture, features, design, tickets, build, check and bugfix, with all state kept in local files in your repo.",
   "author": {
     "name": "edatolayta"
   }
