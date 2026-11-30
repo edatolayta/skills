@@ -9,7 +9,7 @@ The single source of truth for where workflow state lives and what shape it has.
 
 - All state lives in the repo at the paths below. Never in chat, never in a temp folder. A fresh session continues from the files alone.
 - Never run git commands that change anything (commit, push, branch, checkout, stash, reset, merge, tag, bisect). The developer reviews and commits. The workflow does not depend on git existing.
-- Store facts, derive the rest. Never store `ready`, `blocked`, counts, or feature progress; compute them when read.
+- Store facts, derive the rest. Never store `blocked`, counts, or feature progress; compute them when read.
 - Only the developer moves a ticket to `done`.
 - Never move or rewrite docs that existed before the workflow. Link to them.
 
@@ -58,7 +58,7 @@ Create files and folders lazily, only when there is something to write. ADR rule
 
 - Row order is build order. `Feature` is the slug used in ticket ids.
 - `Screens: yes` → the feature may get `design.md` before tickets. Design is optional: it is skipped for a feature once it has tickets and no `design.md`, and for the whole app when `architecture.md` `## Design` says `Tool: none`. A skipped feature's screens are built from `feature.md` and `DESIGN.md`.
-- `State: existing` marks a feature built before the workflow: shown as done, never ticketed, never suggested as work. Leave `State` empty otherwise; progress is derived from tickets (none → planned, any not done → in progress, all done → done).
+- `State: existing` marks a feature built before the workflow: shown as done, never split into tickets (only tweak and bug tickets), never suggested as work. Leave `State` empty otherwise; progress is derived from tickets (none → planned, any not done → in progress, all done → done).
 
 ## Ticket file
 
@@ -69,7 +69,7 @@ Id is `<feature>-<NN>`, e.g. `user-03` is `<user home>/tickets/03-<slug>.md`. Bl
 id: user-03
 title: OTP verify screen
 type: feature           # feature | tweak | bug
-status: todo            # todo | in-progress | needs-review | done
+status: ready-for-agent # ready-for-agent | in-progress | ready-for-human | done
 blocked_by: [user-01, auth-02]
 design: [otp-screen]    # screen slugs from design.md, or []; which tickets use a screen is derived from this
 tdd: yes                # yes | no
@@ -81,7 +81,7 @@ End to end behavior from the user's view. For a bug: symptom, repro, root cause.
 ## Agent checklist
 - [ ] What the agent can prove itself: behavior, tests, typecheck, lint
 
-## Your checklist
+## Human checklist
 - [ ] What only the developer can judge: on device, feel, copy, visuals
 
 ## Changes
@@ -91,18 +91,23 @@ Files touched, written by the build step. Review reads this list, not git.
 Reopen reasons, assumptions made during build, open questions.
 ```
 
-Every ticket has both checklists, always. Never ask whether to add them. A bug ticket's Agent checklist always includes `Original repro now passes` and `Regression test passes`.
+Every ticket has both checklists, always. Never ask whether to add them. The build step ticks each Agent item (`- [x]`) as soon as that item works, never all at the end, so a stopped build resumes at the first unticked item. Only the developer ticks Human items. A bug ticket's Agent checklist always includes `Original repro now passes` and `Regression test passes`.
 
 ## Status
 
-| Stored status | Set by | When |
-|---|---|---|
-| `todo` | tickets / debug step | created |
-| `in-progress` | build step | starts work, or ticket reopened |
-| `needs-review` | build / debug step | every Agent checklist item ticked |
-| `done` | developer only, via `/next done <id>` | Your checklist confirmed |
+```
+ready-for-agent → in-progress → ready-for-human → done
+       ↑______________ reopened ______________|
+```
 
-Derived: a `todo` ticket is **ready** when every `blocked_by` ticket is `done`, otherwise **blocked**.
+| Stored status | Means | Set by | When |
+|---|---|---|---|
+| `ready-for-agent` | the agent's turn | tickets / debug step, or `/next` on reopen | created, or the developer sends it back |
+| `in-progress` | the agent is building it | build step | starts work |
+| `ready-for-human` | the developer's turn | build / debug step | every Agent checklist item ticked |
+| `done` | completed | developer only, via `/next done <id>` | every Human checklist item ticked |
+
+Derived: a `ready-for-agent` ticket is **blocked** while any `blocked_by` ticket is not `done`; the build step never starts a blocked ticket.
 
 ## Lanes
 

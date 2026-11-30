@@ -13,7 +13,7 @@ Why each principle and skill exists, and what we chose not to do. The decisions 
 | No sense of progress | After planning, unclear what to do next; across features, unclear where you are | Lanes, a `Next:` line on every skill, `/next` |
 | Guessed conventions | The agent invents patterns instead of following the repo's | `architecture.md` names one way per concern with an example path; optional `/setup-agent` adds the developer's own rules to `AGENTS.md` |
 | Invented decisions | Mid-build, the agent quietly picks a provider, data shape or behaviour nobody decided | `/build` gate |
-| Unproven work | Code "done" but never checked against what was asked | Agent checklist, `/check`, developer checklist, developer-only `done` |
+| Unproven work | Code "done" but never checked against what was asked | Agent checklist, `/check`, Human checklist, developer-only `done` |
 | Vocabulary drift | The same concept gets three names, the agent uses twenty words where one would do | `glossary` (`CONTEXT.md`) |
 | Bloated skills | Long instructions loaded on every run cost tokens and attention | Lean skills, shared rules stated once |
 
@@ -25,7 +25,7 @@ Why each principle and skill exists, and what we chose not to do. The decisions 
 
 **Local files for tickets.** No external tracker means no setup, no network, no account, and status reads stay fast and offline. Checklists sit next to the work.
 
-**Store facts, derive the rest.** Anything stored can go stale. `ready` follows from blockers being done, so it is computed. The one stored state, `existing`, is stored because nothing else could reveal it.
+**Store facts, derive the rest.** Anything stored can go stale. `blocked` follows from blockers not being done, so it is computed. The status says only whose turn it is. The one stored state, `existing`, is stored because nothing else could reveal it.
 
 **Only the developer marks done.** The agent can prove what it can test. Feel, visuals, behaviour on a real device and fit with the product are the developer's judgment. Two checklists make that split explicit.
 

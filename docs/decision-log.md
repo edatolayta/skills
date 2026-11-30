@@ -209,3 +209,28 @@ The developer wanted to be able to skip design and still ticket and build featur
 - `/design` is never required. A feature with screens can go straight to `/tickets`; its screens are built from `feature.md` flows and rules, `DESIGN.md` if there is one, else the UI library's defaults and the app's existing screens. Its developer checklist gets "<screen> looks right on the device" instead of a match against a design.
 - Skipping is derived, not stored, for one feature: a feature with tickets and no `design.md` skipped design, and nothing suggests `/design` for it again. For the whole app, the tool question offers none, which records `Tool: none` in `architecture.md` `## Design`; running `/design` again replaces it.
 - `/features` and `/next` still suggest `/design` for a feature with screens, no `design.md` and no tickets, but add "or /tickets <slug> to build without a design".
+
+## 22. Drafted `/tickets`
+
+**Decided:**
+- `/tickets <feature>` splits one feature into vertical slices: each ticket leaves something working that can be seen or tested end to end, never a layer. Ticket 1 is the main flow's happy path; later tickets add the other flows, states, rules and failures. Roughly three to five; more than six asks to split the feature with `/features`. Groundwork lands in the first ticket that needs it, matching the `/features` rule.
+- It stops before splitting when the feature is not in the index, is `existing`, has a `design.md` with `## Still to ask`, or depends on a feature with no tickets, because `blocked_by` must name real tickets.
+- `blocked_by` holds only tickets that must be done before this one can be built or tested, not ones that merely come earlier, so more tickets are ready at once.
+- `tdd` is drafted per ticket: ⭐ yes for behaviour a test can reach, no for layout, setup and config, and no everywhere when there is no test runner.
+- Before asking, the draft is checked: every Flow step, Rule, Done when and Must match line lands in an Agent checklist, nothing from Not doing appears, and a value with no named source is a round 1 question rather than a guess. This moves part of the `/build` gate earlier, where it is cheaper.
+- Agent checklist items are one observable behaviour each, sized to become one test for `test-first`. The Human checklist holds only what the agent cannot prove, and is never a copy of Agent items.
+- Open question 5 is closed: in a new app whose project does not exist yet, the first ticket of the first feature runs the `## Setup` commands, with `Dev, test and lint commands run` on its Agent checklist.
+- Ticket files are written before round 1 so the developer can read them, like design prompts. Unanswered questions go under `## Still to ask` in `index.md` with `Resume with: /tickets <feature>`, because `/next` already reads the index first and so resumes the interview before suggesting a build.
+- A revision updates tickets not yet started in place. A started or done ticket that no longer matches is a question (⭐ a new tweak ticket, or reopen), and its checklists, Changes and Notes are never edited.
+- `/tickets tweak` puts one `tweak` ticket in the home of the feature it touches, `existing` features included, else `misc`. Without `index.md` it creates one with just that row. Work bigger than one ticket goes to `/features`. A tweak that contradicts a Rule or a Must match line updates that line in the same step, so `/check` compares the build with current docs.
+- `/next` now lists tickets in `existing` features' homes too, since tweak and bug tickets live there.
+
+## 23. Statuses say whose turn it is, and checklists are ticked as work lands
+
+The developer wanted each ticket to show plainly whether it is ready for the agent, ready for the developer, or done, with the agent ticking each checklist item as it builds and a checklist for the developer to verify.
+
+**Decided:**
+- Statuses are now `ready-for-agent → in-progress → ready-for-human → done`, replacing `todo` and `needs-review`. A status names whose turn it is. A reopened ticket goes back to `ready-for-agent`, with the reason in Notes.
+- `blocked` stays derived: a `ready-for-agent` ticket is blocked while any `blocked_by` ticket is not done, and the build never starts one. Storing it would go stale whenever a blocker is signed off.
+- `## Your checklist` is renamed `## Human checklist`, to pair with `ready-for-human`. Only the developer ticks it, through `/next done <id>`.
+- The build ticks each Agent item as soon as that item works, never all at the end, so a stopped build resumes at the first unticked item and the developer can see progress in the file.

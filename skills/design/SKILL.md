@@ -82,7 +82,7 @@ Round 2 ends with the approval question: ⭐ approve every screen, or name a scr
 
 ## 6. Revision
 
-`design.md` exists with no `## Still to ask` → a revision: the screens changed in the tool, or `feature.md` changed. Read the current screens, compare each with its Must match list, and report every difference. Update `design.md` and the exports once the developer confirms. Name every ticket whose `design:` lists a changed screen; one already `in-progress`, `needs-review` or `done` is a question: a tweak ticket ⭐, or reopen it.
+`design.md` exists with no `## Still to ask` → a revision: the screens changed in the tool, or `feature.md` changed. Read the current screens, compare each with its Must match list, and report every difference. Update `design.md` and the exports once the developer confirms. Name every ticket whose `design:` lists a changed screen; one already `in-progress`, `ready-for-human` or `done` is a question: a tweak ticket ⭐, or reopen it.
 
 ## 7. Write
 
