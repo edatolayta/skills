@@ -1,0 +1,12 @@
+{
+  "name": "edatolayta",
+  "owner": {
+    "name": "edatolayta"
+  },
+  "plugins": [
+    {
+      "name": "edatolayta-skills",
+      "source": "./"
+    }
+  ]
+}

@@ -88,7 +88,7 @@ End to end behavior from the user's view. For a bug: symptom, repro, root cause.
 Files touched, written by the build step. Review reads this list, not git.
 
 ## Notes
-Reopen reasons, assumptions made during build, open questions, and the review's `Check:` lines.
+Reopen reasons, assumptions made during build, open questions, a fix's `Tried:` lines, and the review's `Check:` lines.
 ```
 
 Writing one, whichever step does it:
@@ -112,9 +112,9 @@ ready-for-agent → in-progress → ready-for-human → done
 
 | Stored status | Means | Set by | When |
 |---|---|---|---|
-| `ready-for-agent` | the agent's turn | tickets / debug step, or `/next` or `/check` on reopen | created, or the developer sends it back |
+| `ready-for-agent` | the agent's turn | tickets / fix step, or `/next` or `/check` on reopen | created, or the developer sends it back |
 | `in-progress` | the agent is building it | build step | starts work |
-| `ready-for-human` | the developer's turn | build / debug step | every Agent checklist item ticked |
+| `ready-for-human` | the developer's turn | build / fix step | every Agent checklist item ticked |
 | `done` | completed | developer only, via `/next done <id>` | every Human checklist item ticked |
 
 Derived: a `ready-for-agent` ticket is **blocked** while any `blocked_by` ticket is not `done`; the build step never starts a blocked ticket.
@@ -127,7 +127,7 @@ Derived: a `ready-for-agent` ticket is **blocked** while any `blocked_by` ticket
 - **Feature**: `/features <what it does>` adds the index row and `feature.md` → design if screens (optional) → tickets → build. Works in an existing app before full adoption.
 - **Skipping tickets** (or more): `/build <feature>` or `/build <what to build>` writes the one ticket it needs, so idea → features → build, idea → build and architect → features → build all work. Planning steps skipped leave their decisions to the build's gate.
 - **Tweak**: one ticket in the closest feature's home (or `misc`), both checklists, then build.
-- **Bug**: debug → bug ticket → developer signs off.
+- **Bug**: `/fix` → bug ticket → developer signs off.
 - **Trivial** (typo, a color): no workflow at all.
 
 ## Ending every skill

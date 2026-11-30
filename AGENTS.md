@@ -12,7 +12,7 @@ An app development workflow for AI coding agents, packaged as agent skills. It c
 
 - Skills: `skills/<name>/SKILL.md`, plus reference files beside it only when they are long and rarely needed.
 - Docs: `docs/`.
-- The plugin manifest (`.claude-plugin/`) will be added once the plugin name is decided.
+- Plugin manifest: `.claude-plugin/plugin.json` and `marketplace.json`. The plugin is `edatolayta-skills`; keep the name the same in both files.
 
 ## Rules for working in this repo
 

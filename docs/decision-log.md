@@ -284,3 +284,25 @@ The developer asked when they can check the tests, and whether Vitest has to be 
 - Findings are `must fix` or `consider`. This changes "reports only; never edits": a review left in chat would be lost with the session, breaking the rule that state lives in files. So findings are written under the ticket's Notes as `Check:` lines, a re-run replacing the earlier pass's, and `Check: clean` when there are none. Code, tests, checklists and docs are still never edited.
 - Any must fix ends with one question, ⭐ reopen. A yes writes a `Reopened:` line per finding and sets `ready-for-agent`, so `/build` turns them into `Fixed:` items with no change to `/build`. A no leaves the ticket `ready-for-human`: signing off stays the developer's call. Reopening was the developer's only through `/next`; `/check` now does it too, but only on the developer's yes.
 - Whether `/check` runs on a different model by default stays open.
+
+## 28. Drafted the bug skill as `/fix`
+
+**Decided:**
+- Named `/fix`, not `/debug`, because Claude Code now ships a built-in `/debug` for troubleshooting the session. The developer picked `/fix` over `/bugfix` and `/diagnose` (which overlaps another skill set's trigger word). Entries 5 and 25 say `/debug`; they mean this skill.
+- It sorts the request before working: broken in a ticket not yet done is that ticket's reopen, behaviour that matches `feature.md` is a tweak, a typo needs no workflow. Only a bug in done or existing code is `/fix`'s.
+- Nothing is fixed before it is seen failing: the repro becomes a failing test through `test-first`, and it stays as the regression test. The developer is asked only for facts they alone have. A bug that cannot be reproduced gets a ticket with `Stuck: not reproduced`, never a guessed fix.
+- The bug ticket is written as soon as the bug is reproduced, `in-progress`, instead of after the fix as first planned, so a stopped session resumes from the file. Each guess is recorded as `Tried: <guess> → <result>` for the same reason.
+- The fix goes at the root cause, never over the symptom. Expected behaviour the docs do not state is a decision, written to `feature.md` Rules. A fix that needs a new flow goes to `/features` or `/tickets tweak`; the same cause elsewhere is a `Found:` note.
+- "Asks before anything git-like" is replaced by the hard rule: read-only history (`log`, `blame`, old versions) is used, and when `bisect` would help the developer is given the command, since it changes the working tree.
+- Bug tickets are always `/fix`'s, reopened ones included: `/build` sends them there and `/next` suggests `/fix <id>` for them.
+
+## 29. Plugin name: `edatolayta-skills`
+
+The developer weighed a product name (`docket`) against their account name. `workflow` was ruled out as already taken by another plugin and confusable with the `.workflow/` folder; `baton`, `trails`, `cairn` and `tack` were also taken.
+
+**Decided:**
+- The plugin is `edatolayta-skills`, the developer's account plus `-skills`, the same pattern other personal skill sets use. It cannot clash with another plugin, and the prefix only shows on a plugin install: `npx skills add` installs the skills with no prefix.
+- The marketplace is `edatolayta`, so the install is `/plugin install edatolayta-skills@edatolayta`. Both manifests live in `.claude-plugin/`; the marketplace's one entry has `source: "./"` and the same name as `plugin.json`.
+- No `version` in `plugin.json` while the set is a work in progress.
+- The repo stays `skills`.
+- Open question 1 is closed.

@@ -20,6 +20,7 @@ Forms:
 - Blocked (a `blocked_by` ticket not `done`) → stop with `Next: /build <blocker>`, or the developer's sign-off when the blocker is `ready-for-human`.
 - `index.md` `## Still to ask` has a `Resume with:` line for this feature → its tickets or scope are not settled. Stop with that command, unless the developer says to build anyway.
 - A `design:` screen's `design.md` has `## Still to ask` → stop with `Next: /design <feature>`, unless the developer says to build without it.
+- `type: bug` → bugs are fixed from their root cause: `Next: /fix <id>`.
 - A feature with `State: existing` and no ticket for this work → not built from here: `Next: /tickets tweak <what changes>`.
 - A feature whose tickets are all blocked, `ready-for-human` or `done` → nothing to build: `Next: /next`.
 
@@ -56,7 +57,7 @@ List every value the ticket must show, store or produce, and every choice two bu
 - Tick an item (`- [x]`) the moment it is proven, not when the code is written. Add every file created or changed to Changes as you go, with a few words each.
 - Code follows `architecture.md` Structure and Patterns (the new way where it says `Moving from`), then the nearest existing code. Names use `CONTEXT.md` terms.
 - Screens: Must match lines are checklist items. Exported images and code from the design tool are reference only; the code follows `architecture.md` and `DESIGN.md`. Build from the files in `<home>/design/`, the approved version, never from the tool's current screen. No `design.md` → build from `feature.md` and `DESIGN.md`, else the UI library's defaults and the app's existing screens. The first UI ticket in a new app with no theme file creates it from `DESIGN.md` tokens.
-- Only what the ticket asks. Nothing under Not doing. Something else broken or missing → leave it, note `Found: <what>` under Notes, and name it in the report as a `/tickets tweak` or `/debug`.
+- Only what the ticket asks. Nothing under Not doing. Something else broken or missing → leave it, note `Found: <what>` under Notes, and name it in the report as a `/tickets tweak` or `/fix`.
 - A decision the gate missed comes up → stop that item and ask it as the gate does.
 - An item that cannot be made to work here (a service down, a device needed, a key missing) → leave it unticked, note `Stuck: <item>: <why>`, and carry on with the rest.
 - Never install a package `architecture.md` or the ticket does not name; that is a gate question. Never run deploys, migrations against shared data, or anything that leaves the machine without a yes.

@@ -46,7 +46,7 @@ Next: /build payouts-02 (unblocks the most tickets)
 
 Pick Next in this order, first match wins:
 1. Anything ready-for-human → your sign-off (it unblocks others).
-2. Anything in-progress → `/build <id>` to resume.
+2. Anything in-progress → `/build <id>` to resume (`/fix <id>` for a `type: bug` ticket, here and in 3).
 3. A ready-for-agent ticket that is not blocked → `/build <id>`, preferring the one that unblocks the most, then the earliest index row.
 4. A feature with `Screens: yes`, no `design.md` and no tickets, unless `architecture.md` `## Design` says `Tool: none` → `/design <feature>`, or `/design` first if there is no `DESIGN.md`. Add "or /tickets <feature> to build without a design". A feature with tickets and no `design.md` skipped design; never suggest it.
 5. A non-existing feature with no tickets → `/tickets <feature>`. Add "or /build <feature> to build it as one ticket".

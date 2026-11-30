@@ -2,7 +2,7 @@
 
 The decision record for this skill set. Read this before adding or changing a skill. When a decision changes, update this file in the same change.
 
-Status: design settled, thirteen skills drafted (`workflow-files`, `next`, `idea`, `interview`, `glossary`, `test-first`, `architect`, `setup-agent`, `features`, `design`, `tickets`, `build`, `check`). Plugin name still open.
+Status: design settled, fourteen skills drafted (`workflow-files`, `next`, `idea`, `interview`, `glossary`, `test-first`, `architect`, `setup-agent`, `features`, `design`, `tickets`, `build`, `check`, `fix`). Plugin name decided: `edatolayta-skills`.
 
 ---
 
@@ -46,7 +46,7 @@ It is fully independent: no dependency on any other skill set, one install gets 
 | Feature | `/features <what it does>` adds the index row and `feature.md`, then design if it has screens, tickets, build. Works in an existing app before full adoption |
 | Skip tickets | `/build <feature>` (from features, with or without architect) or `/build <what to build>` (straight from the idea) writes the one ticket it needs, then builds it. Decisions the skipped steps would have made are asked at the build's gate |
 | Tweak | one ticket in the closest feature home (or `misc`), both checklists, then build |
-| Bug | debug, which ends in a bug ticket; developer signs off |
+| Bug | `/fix`, which ends in a bug ticket; developer signs off. A bug in a ticket not yet done is a reopen instead |
 | Trivial (typo, a colour) | no workflow at all |
 
 `/setup-agent` is optional in every lane: run it when the developer wants rules every agent session follows, skills or tools loaded before coding, or feature homes outside `.workflow/`. Without it, every skill uses the default paths and the patterns in `architecture.md`.
@@ -142,7 +142,7 @@ tdd: yes
 ## Agent checklist
 ## Human checklist
 ## Changes        (files touched; written by build, read by check instead of a git diff)
-## Notes          (Reopened, Assumed, Found, Stuck and Check lines, open questions)
+## Notes          (Reopened, Assumed, Found, Stuck, Tried and Check lines, open questions)
 ```
 
 A bug ticket's agent checklist always includes "Original repro now passes" and "Regression test passes".
@@ -155,9 +155,9 @@ ready-for-agent → in-progress → ready-for-human → done   (reopen → ready
 
 | Status | Set by | When |
 |---|---|---|
-| ready-for-agent | tickets / debug, `/next` or `/check` on reopen | created, or sent back |
+| ready-for-agent | tickets / fix, `/next` or `/check` on reopen | created, or sent back |
 | in-progress | build | starts work |
-| ready-for-human | build / debug | every agent checklist item ticked |
+| ready-for-human | build / fix | every agent checklist item ticked |
 | done | developer only, via `/next done <id>` | every Human checklist item ticked |
 
 Derived: a `ready-for-agent` ticket is blocked while any blocker is not done. The build ticks each Agent item as soon as it works, so a stopped build resumes at the first unticked one; an item proven by a test names it after the tick (`· otp.test.ts › keeps input on wrong code`), so each test can be matched to its item. Only the developer ticks Human items.
@@ -176,7 +176,7 @@ Derived: a `ready-for-agent` ticket is blocked while any blocker is not done. Th
 | `/tickets <feature>` | Split one feature into vertical slices (thinnest end-to-end path first, roughly three to five, more than six asks to split the feature), groundwork in the first ticket that needs it. Stops when the feature is not in the index or is `existing`, its `design.md` has `## Still to ask`, or a feature it depends on has no tickets. `blocked_by` only for real build or test dependencies, naming the specific ticket across features. `tdd` ⭐ yes for behaviour a test reaches, no for layout, setup and config. Checks every Flow step, Rule, Done when and Must match line lands in an Agent checklist, nothing from Not doing, and asks about any value with no named source. Agent items are one test-sized behaviour each plus tests, typecheck and lint; one per Must match line a screen covers; Human checklist only what the agent cannot prove, with `<screen> looks like the design on the device` (or `looks right` with no `design.md`). In a new app with no project yet, the first ticket runs the `## Setup` commands. Ticket files are written before round 1; unanswered questions go under `## Still to ask` in `index.md` with `Resume with: /tickets <feature>`. A revision updates tickets not yet started in place; a started or done ticket that no longer matches is a question (⭐ a new tweak ticket, or reopen). `/tickets tweak <what changes>`: one `tweak` ticket in the home of the feature it touches (`existing` included), else `misc`; creates `index.md` with that one row if missing; more than one ticket of work goes to `/features`; a contradicted Rule or Must match line is updated in the same step. Never writes app code or tests | **drafted** |
 | `/build [id \| feature \| what to build]` | One ticket into working, tested code. Stops on a ticket that is done, `ready-for-human`, blocked, or whose feature's tickets or design interview is unfinished. No ticket (tickets skipped): writes one without an interview, scoped from `feature.md` and `design.md`, else `idea.md`, else the text, adding the index row if missing; its Agent checklist alone meets the coverage rule; more than one build session's work is said in one line, with `/tickets` as the way to split. Gate: every value and choice two builders would make differently needs a source in the docs or code; otherwise one interview round saved under the ticket's `## Still to ask`, answers written to the doc that should have held them, `Assumed:` in Notes when the developer says build anyway. Idea → build with no `architecture.md` and no code asks stack, structure and test runner and writes them to `architecture.md`. Runs `## Setup` on a new app's first build, then deletes it. Reopen reasons become `Fixed:` Agent items built first. Works down the Agent checklist (`test-first` when `tdd: yes`), ticks each item when proven, fills Changes as it goes; follows `architecture.md`, then nearby code; design exports are reference only, and the build uses the approved files in `<home>/design/`, never the tool's current screen; a screen with no file is fetched read only from a reachable tool, else asked at the gate (⭐ connect the tool, or drop in the file, or build from Must match with `Assumed:`). Out-of-scope problems become `Found:` notes, unworkable items `Stuck:` notes. Never installs an unnamed package. Full suite, typecheck and lint at the end; all ticked and green → `ready-for-human`, `Next: /check <id>` | **drafted** |
 | `/check [id]` | A fresh pass between `/build` and sign-off, judged from files and commands, never from the conversation (says so when the same session built it). No id: the `ready-for-human` ticket `/next` would name first. Reads the ticket, every file in Changes (not a git diff) and the docs the build was held to; runs suite, typecheck and lint. Reviews the proof (each ticked item's named test exists, passes, would fail without the behaviour, uses the docs' values, goes through a public interface), the scope (What to build, nothing under Not doing or outside the ticket), the conventions (`AGENTS.md`, `architecture.md`, `CONTEXT.md` names, no unnamed package, Must match and `DESIGN.md` tokens), silent decisions (a value with no source and no `Assumed:`) and real bugs. Findings are `must fix` or `consider`, written to Notes as `Check:` lines (replacing an earlier pass, or `Check: clean`). Any must fix asks ⭐ reopen; yes writes `Reopened:` per finding and sets `ready-for-agent`, `Next: /build <id>`. Never edits code, tests, checklists or docs, never ticks or marks done | **drafted** |
-| `/debug` | Reproduce, narrow down, test one guess at a time, fix, add a regression test (the repro written as the first failing test, through `test-first`), then write a bug ticket in the right feature home. Asks before anything git-like | not yet |
+| `/fix [what's wrong \| id]` | Named `/fix` because Claude Code ships a built-in `/debug`. First sorts the request: broken in a ticket not yet done → `/next reopen`; working as `feature.md` says → `/tickets tweak`; a typo → no workflow. Otherwise reproduces the bug as a failing test through `test-first` (asking only for facts the developer alone has); not reproduced → a ticket with `Stuck: not reproduced`, never a fix on a guess. Writes the bug ticket as soon as it is reproduced (home where the symptom shows, else `misc`; `in-progress`), so a stopped session resumes. Narrows down one guess at a time, each recorded as `Tried: <guess> → <result>`, to the root cause, never a symptom patch; temporary probes removed. Read-only git history only; `bisect` is given to the developer as a command. The smallest fix at the cause; expected behaviour missing from the docs is asked and written to `feature.md` Rules; a fix needing a new flow goes to `/features` or `/tickets tweak`; the same cause elsewhere is a `Found:` note. The repro test stays as the regression test. Suite, typecheck and lint → `ready-for-human`, `Next: /check <id>`. Bug tickets are always `/fix`'s: `/build` and `/next` send them there | **drafted** |
 | `/next` | Where am I, what's next; `/next done <id>` to sign off, `/next reopen <id> <reason>` | **drafted** |
 
 ### Shared rules (loaded by the agent, not typed)
@@ -186,7 +186,7 @@ Derived: a `ready-for-agent` ticket is blocked while any blocker is not done. Th
 | `workflow-files` | Paths, index, ticket format and how each section is written (checklists, coverage, `design`, `tdd`), statuses, lanes, Next line | **drafted** |
 | `interview` | Draft every answer first and ask only where a wrong guess changes what gets built. Two rounds, three at most, up to eight questions each, numbered Q1… across rounds, each with ❓ and a ⭐ recommended answer; `ok` accepts every ⭐. The picker only for rounds of four or fewer. Saves to the target file after every round, with unanswered questions under `## Still to ask`, so a new session re-shows the same questions | **drafted** |
 | `glossary` | Maintain `CONTEXT.md` and write ADRs to the right folder by the ADR rule | **drafted** |
-| `test-first` | Never typed: `/build` loads it for a `tdd: yes` ticket, `/debug` for a bug's repro. The ticket's `tdd` field is the only switch. Reads runner, levels and test locations from `architecture.md` `## Testing`, runs the touched tests once for a baseline, then per Agent item: one failing test (failing on the behaviour, not setup), the least code to pass, tidy while green, back to `/build` to tick. Never a test ahead of the current item, never weakened or deleted to get green. Tests go through public interfaces, fake only the edges, use the docs' exact values. Non-test items (tests pass, lint, visual Must match) are proven as `tdd: no`; a `Fixed:` reason or a bug's repro is the first failing test. No working test command → asks ⭐ set it up in this ticket, or `tdd: no` | **drafted** |
+| `test-first` | Never typed: `/build` loads it for a `tdd: yes` ticket, `/fix` for a bug's repro. The ticket's `tdd` field is the only switch. Reads runner, levels and test locations from `architecture.md` `## Testing`, runs the touched tests once for a baseline, then per Agent item: one failing test (failing on the behaviour, not setup), the least code to pass, tidy while green, back to `/build` to tick. Never a test ahead of the current item, never weakened or deleted to get green. Tests go through public interfaces, fake only the edges, use the docs' exact values. Non-test items (tests pass, lint, visual Must match) are proven as `tdd: no`; a `Fixed:` reason or a bug's repro is the first failing test. No working test command → asks ⭐ set it up in this ticket, or `tdd: no` | **drafted** |
 
 ### Ideas to bring into specific skills
 
@@ -197,23 +197,19 @@ Derived: a `ready-for-agent` ticket is blocked while any blocker is not done. Th
 ## 7. Naming and packaging
 
 - **Repo:** `skills` (install reads as `<user>/skills`). Use `<name>-skills` only if more sets are published later.
-- **Plugin name:** OPEN. It is the prefix on every command in Claude Code (`<name>:next`), so it should be short and distinctive.
-- **Avoid Claude Code built-in command names.** `/status` and `/review` are built in, which is why the status skill is `/next` and review is `/check`.
-- **Packaging:** a Claude Code plugin (`.claude-plugin/plugin.json` and a marketplace file) with skills under `skills/<name>/SKILL.md`. Also installable with `npx skills add <user>/skills` for other agents.
+- **Plugin name:** `edatolayta-skills`, the developer's account plus `-skills`, so commands read `/edatolayta-skills:next`. The marketplace is `edatolayta`, so the install is `/plugin install edatolayta-skills@edatolayta`. Installed with `npx skills add` instead, commands have no prefix.
+- **Avoid Claude Code built-in command names.** `/status`, `/review` and `/debug` are built in, which is why the status skill is `/next`, review is `/check` and the bug skill is `/fix`.
+- **Packaging:** a Claude Code plugin (`.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`, whose one entry has `source: "./"`) with skills under `skills/<name>/SKILL.md`. No `version` in the manifest while the set is a work in progress. Also installable with `npx skills add <user>/skills` for other agents.
 - **No dependency** on any other plugin or skill set.
 - **Avoid running alongside another skill set with overlapping skills** (another TDD or interview skill), since similar skills compete to trigger on the same request.
 
 ## 8. Open questions
 
-1. Plugin name.
-2. In existing apps, should tickets inside the code tree be committed (team visibility) or gitignored (personal)? A team choice; the workflow never commits either way.
-3. Existing app code organised by feature vs by layer: by layer means `feature.md` lists paths across several folders. (`/setup-agent` writes only the root `AGENTS.md` either way; `/features` groups by what the user can do and lists one path per layer.) Still to try on a real by-layer codebase.
-4. Whether `/check` should run on a different model by default.
+1. In existing apps, should tickets inside the code tree be committed (team visibility) or gitignored (personal)? A team choice; the workflow never commits either way.
+2. Existing app code organised by feature vs by layer: by layer means `feature.md` lists paths across several folders. (`/setup-agent` writes only the root `AGENTS.md` either way; `/features` groups by what the user can do and lists one path per layer.) Still to try on a real by-layer codebase.
+3. Whether `/check` should run on a different model by default.
 
 ## 9. Next steps
 
-1. Decide the plugin name.
-2. Draft `/debug` (next).
-3. Try `/idea`, `/architect`, `/setup-agent`, `/features`, `/design`, `/tickets` and `/build` on a real app idea, including a lane that skips tickets, to test `interview` and `glossary` early.
-4. Draft the rest, then add the plugin manifest and README.
-5. Try the full flow on a real project, then the adopt lane on an existing one.
+1. Try `/idea`, `/architect`, `/setup-agent`, `/features`, `/design`, `/tickets` and `/build` on a real app idea, including a lane that skips tickets, to test `interview` and `glossary` early.
+2. Try the full flow on a real project, then the adopt lane on an existing one.
