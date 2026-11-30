@@ -31,12 +31,13 @@ CONTEXT.md                one glossary for the app (the glossary skill maintains
   index.md                every feature and where its home is
   idea.md                 new apps (optional in existing ones)
   architecture.md
-  adr/                    decisions spanning more than one feature
+  adr/NNNN-<slug>.md      decisions spanning more than one feature
   features/misc/          home for tweaks and bugs with no feature
 <feature home>/           wherever index.md says
   feature.md              overview, done when, links to existing docs and code paths
   design.md               screens, Stitch links, which tickets use each screen
-  adr/                    decisions only this feature cares about
+  CONTEXT.md              only if the feature is a domain area of its own
+  adr/NNNN-<slug>.md      decisions only this feature cares about
   tickets/NN-<slug>.md
 ```
 
@@ -105,7 +106,7 @@ Derived: a `todo` ticket is **ready** when every `blocked_by` ticket is `done`, 
 
 - **New app**: idea → architect → setup-agent → features → design (screens only) → tickets → build.
 - **Adopt an existing app**: setup-agent (reads the code, writes `## Workflow`) → features (lists existing ones as `existing`, links their docs) → then the feature lane for new work.
-- **Feature**: add an index row → design if screens → tickets → build.
+- **Feature**: `/features <what it does>` adds the index row and `feature.md` → design if screens → tickets → build. Works in an existing app before full adoption.
 - **Tweak**: one ticket in the closest feature's home (or `misc`), both checklists, then build.
 - **Bug**: debug → bug ticket → developer signs off.
 - **Trivial** (typo, a color): no workflow at all.

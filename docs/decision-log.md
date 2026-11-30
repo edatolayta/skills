@@ -70,3 +70,43 @@ The developer's existing large codebase keeps docs inside each feature, so devel
 ## 8. Moved to Claude Code
 
 Design, rationale, this log and the first two skill drafts (`workflow-files`, `next`) saved to the repo.
+
+## 9. Drafted `/idea`
+
+Skills are drafted in the order of the new app lane, starting with `/idea`, instead of starting with `/setup-agent`.
+
+**Decided:**
+- `/idea` covers problem, users, core flows, scope (v1, later, not doing), constraints and done when. It never picks a stack or designs screens.
+- Stack or screen details the developer raises are recorded under `## Parked` in `idea.md`, so nothing said in the interview is lost to chat.
+- The developer's opening pitch is the one question with no recommended answer.
+- In a repo with code, `idea.md` is optional and is described from the code and docs first.
+
+## 10. Drafted `interview` and `glossary`
+
+**Decided:**
+- Interview rounds hold at most four questions, the limit of Claude Code's picker. Without a picker, a chat list where `ok` accepts every recommendation.
+- Questions with a conventional answer are not asked; the agent decides them and lists them in a single playback before anything is written. The playback guards against misalignment without adding a round per topic.
+- Glossary entries: bold term, one or two sentence meaning from the user's side, synonyms to avoid. Renaming a term in existing code is a ticket, never a side effect.
+- A feature glossary sits in its home and is linked from the root `CONTEXT.md`. A pre-existing glossary is linked, not merged.
+- ADRs are `NNNN-<slug>.md` per folder with Context, Decision and Rejected. Accepted ADRs are superseded, never edited. A pre-existing ADR folder keeps its format.
+
+## 11. Interview handoff, rounds and routing
+
+Walking through `/idea` with a real pitch (a gasoline station inventory app) showed three gaps: nothing was saved until the interview ended, so a long conversation could not be handed off; there was no sign of whether more questions were coming; and four questions per round made six topics too many rounds.
+
+**Decided:**
+- Interviews save to their file after every round. Questions about to be shown are written under `## Still to ask` first, so a new session re-shows the same questions instead of new ones. `/next` treats that section as an unfinished interview.
+- Draft every answer first and ask only where a wrong guess changes what gets built. Two rounds, three at most, up to eight questions each; leftovers go to Open with a recommendation.
+- Questions are numbered Q1… across rounds and sessions, marked ❓, with the recommended answer marked ⭐. `ok` accepts every ⭐. The picker is used only for rounds of four or fewer, its limit.
+- The separate playback round is dropped: the final report lists the decisions made without asking, and corrections are edited in place. A message with ❓ needs answers; a message ending in `Next:` means done.
+- `/idea` accepts a fill-in outline of its six topics; filled topics are not asked.
+- `/idea` is for the whole app. A single new capability for an existing app goes to `/features`, a small change to `/tickets tweak`.
+
+## 12. Open questions and single features
+
+Questions left open after round 3 could be missed: the report suggested `/architect` and the developer might move on without seeing them.
+
+**Decided:**
+- Each Open item keeps its Q number and recommendation and names the first step that needs it. That step asks it in round 1, writes the answer back to the original file, and the `Next:` line names it (`Next: /architect (asks Q14 first)`). Nothing blocks moving on, and nothing is silently skipped.
+- `/next` reads only the Open sections of the files the recommended step builds on, to stay cheap.
+- `/features <what it does>` adds one feature. In an existing app it works before full adoption, creating `index.md` with just that row.

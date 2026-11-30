@@ -2,7 +2,7 @@
 
 The decision record for this skill set. Read this before adding or changing a skill. When a decision changes, update this file in the same change.
 
-Status: design settled, two skills drafted (`workflow-files`, `next`). Plugin name still open.
+Status: design settled, five skills drafted (`workflow-files`, `next`, `idea`, `interview`, `glossary`). Plugin name still open.
 
 ---
 
@@ -31,7 +31,9 @@ It is fully independent: no dependency on any other skill set, one install gets 
 - **Only the developer marks a ticket `done`.**
 - **Never move or rewrite docs that existed before the workflow.** Link to them.
 - **Every question comes with a recommended answer.** The agent finds facts itself and only asks the developer for decisions.
-- **Every skill ends with one `Next:` line**: one command and a short reason.
+- **Every skill ends with one `Next:` line**: one command and a short reason. During an interview, a message with ❓ questions needs answers; a message ending in `Next:` means it is over.
+- **Interviews save after every round.** A file with a `## Still to ask` section is an unfinished interview; running the same skill in a new session resumes it with the same questions, and `/next` points to it.
+- **Open questions travel forward.** Anything left open names the first step that needs it (`needed by /architect`). That step asks it in its first round, the `Next:` line says so, and the answer is written back to the file it came from.
 - **Every later step is a suggestion.** Lanes let small work skip whole stages.
 - **Lean skills.** Every line in a skill is paid on every run. State a rule once, in one place.
 
@@ -41,7 +43,7 @@ It is fully independent: no dependency on any other skill set, one install gets 
 |---|---|
 | New app | idea, architect, setup-agent, features, design (features with screens only), tickets, build |
 | Adopt an existing app | setup-agent (reads the code, writes the `## Workflow` section), features (lists current features as `existing`, links their docs), then the feature lane for new work |
-| Feature | add an index row, design if it has screens, tickets, build |
+| Feature | `/features <what it does>` adds the index row and `feature.md`, then design if it has screens, tickets, build. Works in an existing app before full adoption |
 | Tweak | one ticket in the closest feature home (or `misc`), both checklists, then build |
 | Bug | debug, which ends in a bug ticket; developer signs off |
 | Trivial (typo, a colour) | no workflow at all |
@@ -75,12 +77,13 @@ CONTEXT.md                one glossary for the app
   index.md                every feature and where its home is
   idea.md                 new apps (optional in existing ones)
   architecture.md         decided (new app) or described from the code (existing app)
-  adr/                    decisions spanning more than one feature
+  adr/NNNN-<slug>.md      decisions spanning more than one feature
   features/misc/          home for tweaks and bugs with no feature
 <feature home>/           wherever index.md says
   feature.md              overview, done when, links to existing docs and code paths
   design.md               screens, Stitch links, which tickets use each screen
-  adr/                    decisions only this feature cares about
+  CONTEXT.md              only if the feature is a domain area of its own
+  adr/NNNN-<slug>.md      decisions only this feature cares about
   tickets/NN-<slug>.md
 ```
 
@@ -97,11 +100,11 @@ Agents read `AGENTS.md` at the start of every session anyway, so the "where thin
 
 ### ADR rule
 
-A decision that touches one feature goes in that feature's home `adr/`. A decision that touches more than one goes in cross-cutting ADRs. Only write an ADR when the decision is hard to reverse, would surprise a future reader, and came from a real trade-off.
+A decision that touches one feature goes in that feature's home `adr/`. A decision that touches more than one goes in cross-cutting ADRs. Only write an ADR when the decision is hard to reverse, would surprise a future reader, and came from a real trade-off. ADRs are numbered per folder (`NNNN-<slug>.md`) with Context, Decision and Rejected sections; an accepted one is never edited, only superseded by a new one. An ADR folder that existed before the workflow keeps its own format.
 
 ### Glossary
 
-One `CONTEXT.md` at the root. Glossary only, no implementation detail. Per-feature glossaries only if a feature is a true domain area, not a flow.
+One `CONTEXT.md` at the root. Glossary only, no implementation detail. Per-feature glossaries only if a feature is a true domain area, not a flow; it sits in the feature home and is linked from the root one. A glossary that existed before the workflow is linked from `CONTEXT.md`, not merged.
 
 ### `.workflow/index.md`
 
@@ -160,10 +163,10 @@ Derived: a `todo` ticket is ready when every blocker is done, otherwise blocked.
 
 | Skill | Job | Draft |
 |---|---|---|
-| `/idea` | Interview the app idea; write `idea.md` and the glossary | not yet |
+| `/idea` | Interview the app idea (problem, users, core flows, v1 scope, constraints, done when); write `idea.md` and the glossary. Accepts a fill-in outline of the six topics so filled ones are not asked. Stack and screen talk is parked in `idea.md` for later steps, not decided. A single new capability for an existing app is sent to `/features` or `/tickets tweak` instead. Optional in a repo with code | **drafted** |
 | `/architect` | New app: interview the stack and structure. Existing app: describe architecture from the code, interview only new decisions. Writes `architecture.md`, ADRs | not yet |
-| `/setup-agent` | Write `AGENTS.md` (stack, commands, conventions, skills to load before coding, `## Workflow`). In an existing app, find the existing per-feature docs folders and record that pattern. Offer stack skills and tools | not yet, **next to draft** |
-| `/features` | Plan the full feature list into `index.md` and `feature.md` files. Existing app: enroll current features as `existing` and link their docs | not yet |
+| `/setup-agent` | Write `AGENTS.md` (stack, commands, conventions, skills to load before coding, `## Workflow`). In an existing app, find the existing per-feature docs folders and record that pattern. Offer stack skills and tools | not yet |
+| `/features [what it does]` | No argument: plan the full feature list into `index.md` and `feature.md` files; in an existing app, enroll current features as `existing` and link their docs. With an argument: add one feature after a short interview (intent, flows, done when, screens, depends on, where its home goes). In an existing app with no `index.md` yet, create it with just that row; the rest can be enrolled later | not yet |
 | `/design <feature>` | Screens for a feature, generated with Stitch; map screens to tickets | not yet |
 | `/tickets <feature>` | Split a feature into tickets with blocking edges and both checklists. `/tickets tweak` makes a single tweak ticket | not yet |
 | `/build <id>` | Gate first (stop if the ticket needs an undecided decision; record any assumption in Notes), optional test first, build, tick agent checklist, fill Changes, set `needs-review`. Runs `/check` at the end | not yet |
@@ -176,8 +179,8 @@ Derived: a `todo` ticket is ready when every blocker is done, otherwise blocked.
 | Skill | Job | Draft |
 |---|---|---|
 | `workflow-files` | Paths, index, ticket format, statuses, lanes, Next line | **drafted** |
-| `interview` | Rounds of questions, each with a recommended answer; use the agent's clickable picker when available; look up facts instead of asking; stop when nothing is left open | not yet |
-| `glossary` | Maintain `CONTEXT.md` and write ADRs to the right folder by the ADR rule | not yet |
+| `interview` | Draft every answer first and ask only where a wrong guess changes what gets built. Two rounds, three at most, up to eight questions each, numbered Q1… across rounds, each with ❓ and a ⭐ recommended answer; `ok` accepts every ⭐. The picker only for rounds of four or fewer. Saves to the target file after every round, with unanswered questions under `## Still to ask`, so a new session re-shows the same questions | **drafted** |
+| `glossary` | Maintain `CONTEXT.md` and write ADRs to the right folder by the ADR rule | **drafted** |
 | `test-first` | One failing test per agent checklist item, then make it pass; test behaviour through public interfaces | not yet |
 
 ### Ideas to bring into specific skills
@@ -207,7 +210,7 @@ Derived: a `todo` ticket is ready when every blocker is done, otherwise blocked.
 ## 9. Next steps
 
 1. Decide the plugin name.
-2. Draft `/setup-agent`.
-3. Draft `interview`, then `/tickets` and `/build`.
+2. Draft the rest of the new app lane in order: `/architect` (next), `/setup-agent`, `/features`, then `/tickets` and `/build`.
+3. Try `/idea` on a real app idea to test `interview` and `glossary` early.
 4. Draft the rest, then add the plugin manifest and README.
 5. Try the full flow on a real project, then the adopt lane on an existing one.
