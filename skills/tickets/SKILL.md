@@ -31,7 +31,7 @@ Draft the whole list, then check it, before asking anything.
 - **Groundwork** lands in the first ticket that needs it.
 - **New app, first ticket of the first feature**, when the project does not exist yet: it runs the commands under `architecture.md` `## Setup`, and its Agent checklist includes `Dev, test and lint commands run`.
 - **`blocked_by`**: only a ticket that must be done before this one can be built or tested, not one that merely comes earlier. Cross-feature blockers name the specific ticket in the feature depended on. No cycles.
-- **`design`** and **`tdd`**: as `workflow-files` says; `tdd` is a ⭐ the developer can change in round 1.
+- **`design`** and **`tdd`**: as `workflow-files` says; `tdd` is ⭐ no, which the developer can change in round 1.
 
 Check the draft against the docs:
 
@@ -67,4 +67,4 @@ The feature already has tickets (`feature.md` or `design.md` changed): compare e
 
 ## 7. Report
 
-Name the files written and show the tickets as a table (id, title, blocked by, tdd), then finish as `interview` says. The Next line: `Next: /build <id>` for the first `ready-for-agent` ticket that is not blocked, preferring the one that unblocks the most. A revision that left nothing ready: `Next: /next`.
+Name the files written and show the tickets as a table (id, title, blocked by, tdd), then finish as `interview` says. The Next line: `Next: /build <id>` for the first `ready-for-agent` ticket that is not blocked, preferring the one that unblocks the most, adding "or /test <id> to write its tests first". A revision that left nothing ready: `Next: /next`.

@@ -1,12 +1,12 @@
 ---
 name: test-first
-description: Shared rules for building a workflow ticket test first - one failing test per Agent checklist item, then the least code that passes it, testing behaviour through public interfaces. Loaded by /build for a tdd yes ticket and by /bugfix for a bug's repro; not typed by the developer.
+description: Shared rules for building a workflow ticket test first - one failing test per Agent checklist item, then the least code that passes it, testing behaviour through public interfaces. Loaded by /build for a tdd yes ticket, by /bugfix for a bug's repro and by /test; not typed by the developer.
 user-invocable: false
 ---
 
 Load `workflow-files` first if it is not loaded. Skills in this set sit side by side: where one cannot be loaded by name, read `../<name>/SKILL.md`.
 
-`/build` loads this for a `tdd: yes` ticket, `/bugfix` for a bug, and the caller stays in charge: it picks the item, ticks it, fills Changes and writes notes. This skill says how one item gets proven. The ticket's `tdd` field is the only switch; the developer changes it in the ticket, never by being asked here.
+`/build` loads this for a `tdd: yes` ticket, `/bugfix` for a bug and `/test` for what a good test is, and the caller stays in charge: it picks the item, ticks it, fills Changes and writes notes. This skill says how one item gets proven. The ticket's `tdd` field is the switch; the developer changes it in the ticket, or `/test` sets it, never by being asked here.
 
 ## Before the first item
 
@@ -16,12 +16,12 @@ Load `workflow-files` first if it is not loaded. Skills in this set sit side by 
 
 ## One item at a time
 
-1. **Red.** Write one test for this item only, named after the behaviour in the item's words. Run it and see it fail on the missing behaviour, not on an import, a typo or setup. A test that passes before any code either found behaviour that already exists (keep it, say so) or checks nothing (rewrite it).
+1. **Red.** The item already names a test (`/test` wrote it before the build) → run it and see it fail; never rewrite it to pass, and one that contradicts the docs is a decision, asked as the gate does. Otherwise write one test for this item only, named after the behaviour in the item's words. Run it and see it fail on the missing behaviour, not on an import, a typo or setup. A test that passes before any code either found behaviour that already exists (keep it, say so) or checks nothing (rewrite it).
 2. **Green.** The least code that makes it pass, placed as the caller says. Run it and the tests beside it. No code for a later item yet.
 3. **Tidy.** With everything green, clean up names and duplication in what this item touched, and run them again. Behaviour does not change; code outside the ticket is a `Found:` note.
 4. Back to the caller to tick the item, with this test after it as `workflow-files` says.
 
-Never write a test for an item ahead of the current one. Never skip, weaken or delete a test to get green. An earlier item's test breaking means the new code is wrong; if the two items truly conflict, that is a decision, asked as the gate does.
+Never write a test for an item ahead of the current one; writing them all first is `/test`'s, on the developer's request. Never skip, weaken or delete a test to get green. An earlier item's test breaking means the new code is wrong; if the two items truly conflict, that is a decision, asked as the gate does.
 
 ## A good test
 

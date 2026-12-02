@@ -73,7 +73,7 @@ type: feature           # feature | tweak | bug
 status: ready-for-agent # ready-for-agent | in-progress | ready-for-human | done
 blocked_by: [user-01, auth-02]
 design: [otp-screen]    # screen slugs from design.md, or []; which tickets use a screen is derived from this
-tdd: yes                # yes | no
+tdd: no                 # yes | no
 ---
 
 ## What to build
@@ -99,10 +99,10 @@ Writing one, whichever step does it:
 - **Human checklist**: only what the agent cannot prove: on a real device, feel, final copy, real third-party services. Per `design` screen: `<screen> looks like the design on the device`; a screen built with no `design.md`: `<screen> looks right on the device`. Never repeat an Agent item.
 - **Coverage**: a feature's tickets together put every Flow step, Rule and Done when line in `feature.md`, and every Must match line in `design.md`, in an Agent checklist, and nothing under Not doing.
 - **`design`**: the screen slugs from `design.md` the ticket builds, else `[]`.
-- **`tdd`**: `yes` for behaviour a test can reach (rules, data, flows), `no` for layout-only, setup and config tickets, and `no` everywhere when the app has no test runner.
+- **`tdd`**: `no` unless the developer wants the ticket built test first. The build still proves each item, with a test where one is cheap, and `/test <id>` adds tests before or after the build; written before, it sets `yes`.
 - `CONTEXT.md` terms throughout.
 
-Every ticket has both checklists, always. Never ask whether to add them. The build step ticks each Agent item (`- [x]`) as soon as that item works, never all at the end, so a stopped build resumes at the first unticked item. An item proven by a test gets that test after it, file and test name, so the developer and `/check` can match each test to its item: `- [x] Wrong code shows "Code doesn't match" and keeps the input · otp.test.ts › keeps input on wrong code`. Only the developer ticks Human items. A bug ticket's Agent checklist always includes `Original repro now passes` and `Regression test passes`.
+Every ticket has both checklists, always. Never ask whether to add them. The build step ticks each Agent item (`- [x]`) as soon as that item works, never all at the end, so a stopped build resumes at the first unticked item. An item proven by a test gets that test after it, file and test name, so the developer and `/check` can match each test to its item: `- [x] Wrong code shows "Code doesn't match" and keeps the input · otp.test.ts › keeps input on wrong code`. A test `/test` wrote before the build is named the same way on the unticked item, and the build makes it pass. Only the developer ticks Human items. A bug ticket's Agent checklist always includes `Original repro now passes` and `Regression test passes`.
 
 A `Found:` note stays open until a ticket takes it on: the step that writes that ticket appends ` → <new id>` to the note, so `/next` lists only the rest.
 

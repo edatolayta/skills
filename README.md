@@ -1,6 +1,6 @@
 # Development Workflow for AI Coding Agents
 
-An app development workflow for AI coding agents: idea, architecture, agent setup, features, design, tickets, build, review, and debugging. It works on new apps and on existing codebases, and keeps all state in local files. It never touches git; you review and commit.
+An app development workflow for AI coding agents: idea, architecture, agent setup, features, design, tickets, build, tests, review, and debugging. It works on new apps and on existing codebases, and keeps all state in local files. It never touches git; you review and commit.
 
 ## Install
 
@@ -84,9 +84,10 @@ Copied by hand: delete the old skill folders and copy the new `skills/` folders 
 | `/architect` | Decide (new app) or describe (existing app) the stack, structure and patterns |
 | `/setup-agent` | Optional. Write `AGENTS.md`: commands, your rules, skills and tools to load |
 | `/features [what it does]` | Plan every feature, or add or revise one |
-| `/design [feature \| all]` | Optional. Set brand and theme once, then design a feature's screens |
+| `/design [feature \| all]` | Optional. Set brand and theme once, then design a feature's screens, or pull ones already made in Figma or Stitch. Run again with a change to redesign |
 | `/tickets <feature>` | Split a feature into tickets. `/tickets tweak <what changes>` makes one small-change ticket |
 | `/build [id \| feature \| what to build]` | Build one ticket into tested code |
+| `/test [id]` | Optional. Write a ticket's tests: before `/build` for TDD by hand (all failing, the build makes them pass), or after it for items with no test |
 | `/check [id]` | Review a built ticket in a fresh pass before you sign it off |
 | `/bugfix [what's wrong \| id]` | Reproduce a bug as a failing test, fix the root cause |
 
@@ -112,7 +113,7 @@ flowchart LR
     D --> N["/next"]
 ```
 
-1. `/build <id>` works down the Agent checklist (test first when the ticket says `tdd: yes`), ticking each item, then moves the ticket to `ready-for-human`.
+1. `/build <id>` works down the Agent checklist, ticking each item, then moves the ticket to `ready-for-human`. Tests your way: `/test <id>` before the build writes every item's failing test and the build makes them pass (TDD by hand); after the build it adds tests for items that have none.
 2. `/check <id>` reviews it in a fresh session: the tests really prove each item, nothing out of scope, conventions followed. A `must fix` finding offers to reopen the ticket.
 3. You run the app, go through the Human checklist, review the diff and commit.
 4. `/next done <id>` signs it off. Anything that failed reopens the ticket with your note.
@@ -140,7 +141,7 @@ Example, a habit tracker:
 1. `/idea` with "a habit tracker for people who keep forgetting streaks". The agent drafts answers for the problem, users, core flows and v1 scope; you reply `ok` or correct a few. It writes `idea.md` and starts `CONTEXT.md` with terms like *habit* and *streak*.
 2. `/architect` proposes a stack fitted to the idea's constraints and the tools you know, and records the create-project commands. The first build runs them.
 3. `/features` drafts `accounts`, `habits`, `streaks`, `reminders` in build order. Approve or reorder.
-4. `/design` picks the tool (Stitch, Figma, your own, text only, or none) and sets the theme. `/design habits` writes one prompt per screen and generates them only after your yes.
+4. `/design` picks the tool (Stitch, Figma, your own, text only, or none) and sets the theme. `/design habits` writes one prompt per screen and generates them only after your yes. Already designed in Figma or Stitch? Pick that project and `/design` pulls its design system and screens instead of generating them.
 5. `/tickets accounts` splits the first feature. The first ticket sets up the project.
 6. Run the ticket loop until `/next` reports everything done. It then lists `idea.md`'s Done when for you to confirm v1.
 

@@ -1,6 +1,6 @@
 ---
 name: design
-description: Set the app's look once with /design (design tool, project, and brand and theme in a root DESIGN.md), or design screens with /design <feature> or /design all into each feature's design.md, generated in a tool such as Stitch or Figma, read from the developer's own screens, or written as text, and checked against the feature before approval. Use after /features for features with screens, to choose or connect a design tool, to set brand and theme, to generate or review screens, to bring design.md in line after screens changed, or to resume an unfinished design interview.
+description: Set the app's look once with /design (design tool, project, and brand and theme in a root DESIGN.md), or design screens with /design <feature> or /design all into each feature's design.md, generated in a tool such as Stitch or Figma, pulled from screens already designed there, read from the developer's own screens, or written as text, and checked against the feature before approval. Use after /features for features with screens, to choose or connect a design tool, to set brand and theme, to generate or review screens, to pull an existing Figma or Stitch design into the workflow, to redesign screens or the whole look, to bring design.md in line after screens changed, or to resume an unfinished design interview.
 ---
 
 Load `workflow-files` (paths, Next line), `interview` (how to ask and save) and `glossary` (CONTEXT.md) first if they are not loaded. Skills in this set sit side by side: where one cannot be loaded by name, read `../<name>/SKILL.md`.
@@ -9,10 +9,11 @@ This step decides what the user sees: the app's look once, then each feature's s
 
 The whole step is optional. A feature with screens can go straight to `/tickets`; its screens are then built from `feature.md`, and from `DESIGN.md` when there is one. Nothing later requires a design.
 
-Three forms:
+Forms:
 - `/design`: the tool, then the design system, once per app.
 - `/design <feature>`: the screens of one feature.
 - `/design all`: the screens of every feature that needs them. Text after `/design` that asks for every feature ("generate design for all features") means this form.
+- A change named after the form (`/design make it darker`, `/design habits list as a grid`) on a finished `DESIGN.md` or `design.md` is a redesign: section 3 for the look, section 6 for screens.
 
 ## 1. Gather before asking
 
@@ -31,11 +32,11 @@ Everything after depends on the tool, so settle it before any other question, in
 
 1. **Tool**: where screens are made. ⭐ A tool the agent can reach, so it generates and reads screens itself. Otherwise the developer designs in their own tool and pastes in the prompts the agent writes. Otherwise text-only screen specs. Or none: skip design for the whole app, record `Tool: none`, and stop with `Next: /tickets <slug>` for the first feature with no tickets. Running `/design` again later replaces `none`.
 2. **Not connected**: the chosen tool has no MCP server in this session → stop before anything else. Tell the developer to connect it following the tool's own docs (it needs their sign-in or key) and end with `Next: /design (after you connect <tool>)`. Never install or configure it yourself. A developer who would rather not connect it picks the own-tool way, text only, or none.
-3. **Project**: list the projects already in the tool and ask which one, or ⭐ a new one named after the app. A new project is created only after the design system is approved.
+3. **Project**: list the projects already in the tool and ask which one, or ⭐ a new one named after the app. A project that already holds screens or a design system is ⭐ instead: what it holds is pulled, never made again (sections 3 and 4). A new project is created only after the design system is approved.
 
 ## 3. The design system: `/design`
 
-Existing app → describe first: the theme in code (tokens, theme provider, style config), the component library, and existing brand guidelines or design files, linked, not copied. Interview only what the code and docs leave open.
+Existing app, or a project that already has a design system → describe first: the theme in code (tokens, theme provider, style config), the tool's design system (Stitch design system, Figma variables and styles), the component library, and existing brand guidelines or design files, linked, not copied. Interview only what they leave open. Code and tool disagree → ask which wins, ⭐ the code in an existing app, else the tool.
 
 Draft every topic, then ask following `interview`:
 
@@ -48,7 +49,11 @@ After approval, create the project when it is new, and load `DESIGN.md` into the
 
 Tokens live in one place. New app: `DESIGN.md` is the source and the code theme follows it. Existing app: the code theme is the source and `DESIGN.md` is written from it. A `/design` revision brings the other one in line.
 
+**Redesign.** `/design` on a `DESIGN.md` with no `## Still to ask` changes the look: interview only what changes (variants on the main screen when the tool can generate), update `DESIGN.md` and the tool's design system, and apply it to existing screens where the tool can (Stitch can). Changed screens go through section 6. Code that already has a theme file follows in a ticket: `Next: /tickets tweak <the theme change>`.
+
 ## 4. Screens: `/design <feature>` and `/design all`
+
+**Screens already in the tool.** List the project's screens first and match each to a flow step of the feature, by its name, content and the flow it shows. A matched screen is pulled, not generated: record its id under In the tool, write `Prompt: none, made in the tool`, and draft its states and Must match from what it shows. A screen that fits no feature is a question: ⭐ leave it out, or `/features` for what it shows. Prompts and the trigger below cover only the screens the flows need and the tool lacks; none missing → no trigger.
 
 Draft the screen list: one screen per distinct view the flows visit, each with a slug (`otp-screen`), the flow step it serves, and its states (empty, loading, error, and every rule the user can see, such as a limit or a locked action). Write one prompt per screen:
 
@@ -62,7 +67,7 @@ Save the list and the prompts to `design.md` before showing round 1, so the deve
 
 Then by tool:
 
-- **Agent-driven**: generate each screen in the project from its prompt, using the project's design system, and record its id under In the tool. A screen that already has an id is never sent again, so a resumed run sends only the rest. A generation that times out may still finish: look in the project before sending it again. Generate a state as its own screen only when it changes the layout, and another size only where the layout changes, not where it just stretches.
+- **Agent-driven**: generate each screen in the project from its prompt, using the project's design system, and record its id under In the tool. A screen that already has an id is never sent again on a resume, so a resumed run sends only the rest. A generation that times out may still finish: look in the project before sending it again. Generate a state as its own screen only when it changes the layout, and another size only where the layout changes, not where it just stretches.
 - **The developer's own tool**: the trigger question becomes "Paste these prompts into <tool> and tell me when the screens are ready", then read them. Never edit or delete a screen the developer made; make a changed copy beside it.
 - **Text only**: no trigger. The prompt is the screen.
 
@@ -80,9 +85,14 @@ Check every screen against the files, then show the findings with the screens in
 
 Round 2 ends with the approval question: ⭐ approve every screen, or name a screen and the change. A changed screen is edited in the tool, or made again, and checked again. Once approved, export what the tool gives for each screen (an image, its code, or only a link) into `<home>/design/`, so `/build` and `/check` can work without the tool. Every screen in a `design.md` with no `## Still to ask` left is approved.
 
-## 6. Revision
+## 6. Revision and redesign
 
-`design.md` exists with no `## Still to ask` → a revision: the screens changed in the tool, or `feature.md` changed. Read the current screens, compare each with its Must match list, and report every difference. Update `design.md` and the exports once the developer confirms. Name every ticket whose `design:` lists a changed screen; one already `in-progress`, `ready-for-human` or `done` is a question: a tweak ticket ⭐, or reopen it.
+`design.md` exists with no `## Still to ask` → a revision:
+
+- **The screens changed in the tool, or `feature.md` changed.** Read the current screens, compare each with its Must match list, and report every difference. Update `design.md` and the exports once the developer confirms.
+- **A redesign the developer asks for.** Update each affected screen's prompt in `design.md` (a pulled screen gets one for the change), then the same trigger, check and approval as sections 4 and 5. A screen with an id is edited in the tool (a developer-made one: a changed copy beside it); once approved, its exports replace the old ones.
+
+Either way, name every ticket whose `design:` lists a changed screen; one already `in-progress`, `ready-for-human` or `done` is a question: a tweak ticket ⭐, or reopen it.
 
 ## 7. Write
 
@@ -90,7 +100,7 @@ Write after each round as `interview` says, dropping empty sections.
 
 **`DESIGN.md`** at the repo root, in the open DESIGN.md format: design tokens in YAML front matter (`name`, `colors` with at least `primary`, `typography`, `rounded`, `spacing`, `components`), then these `##` sections in this order, any may be left out: Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Motion, Voice & Content Strategy, Components, Do's and Don'ts. Brand and the logo go in Overview; the Rules from section 3 go in Do's and Don'ts.
 
-- An existing `DESIGN.md` stays where it is; add what is missing and never reword it.
+- An existing `DESIGN.md` stays where it is; add what is missing and never reword it unless the developer asks for a redesign.
 - When the format's linter is installed, run it and fix what it reports. Never install it.
 - Once the interview is done, `DESIGN.md` holds only the format's sections. An item left open goes to `architecture.md` `## Open`.
 
@@ -112,7 +122,7 @@ Write after each round as `interview` says, dropping empty sections.
 Flow: <flow name>, step <N> · In the tool: <id or link, once generated> · Files: design/<screen-slug>.<ext>, …
 States: <default · empty · loading · error · …>
 Prompt:
-> <the prompt from section 4>
+> <the prompt from section 4, or `none, made in the tool`>
 Must match:
 - <element, order, state or final copy that the build must reproduce>
 Free to differ:

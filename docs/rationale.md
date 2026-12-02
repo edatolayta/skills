@@ -59,21 +59,22 @@ Why each principle and skill exists, and what we chose not to do. The decisions 
 | `/architect` | Stack and structure are decided once, on purpose, and recorded |
 | `/setup-agent` | Rules the developer wants in every session, and the right skills loaded before coding. Optional, because the workflow already runs on default paths and `architecture.md`; a step most runs would skip should not stand in the lane |
 | `/features` | A full overview before splitting into tickets, so order and dependencies make sense |
-| `/design` | The look is decided once for the whole app, and each feature's screens exist and are checked against the feature before UI tickets are written. Tool-agnostic, because developers design in different tools; the design system uses the open DESIGN.md format so design tools and coding agents read one file |
+| `/design` | The look is decided once for the whole app, and each feature's screens exist and are checked against the feature before UI tickets are written. Tool-agnostic, because developers design in different tools; a design already finished in the tool is pulled rather than made again; the design system uses the open DESIGN.md format so design tools and coding agents read one file |
 | `/tickets` | Work comes in small, end-to-end slices, each with blockers and both checklists |
 | `/build` | One ticket at a time, gated against unmade decisions, test first when wanted. It writes its own ticket when `/tickets` was skipped, because the checklists, the Changes list and the status are what make the work provable, reviewable and resumable |
+| `/test` | Tests on the developer's terms: written before the build for TDD by hand, or after it when the build was quick. Before or after is decided per ticket when the developer sees it, and either way each test is named on its item so `/check` can match them |
 | `/check` | A separate review pass, against conventions and against the ticket. A builder grading its own work trusts its own story, so the review judges from files and commands alone. Its findings go in the ticket, because a review left in chat is lost with the session |
 | `/bugfix` | Find the root cause from a reproduction, not a guess, and leave a regression test. The bug ticket is written as soon as the bug is reproduced and every guess is recorded, because debugging is the work most likely to be cut off mid-way |
 | `/next` | One place that answers "where am I" and "what now" |
 | `interview` | One consistent way of asking, reused by every planning skill |
 | `glossary` | One vocabulary across docs, code and conversation |
-| `test-first` | One failing test per checklist item, so tests prove the ticket. Loaded by `/build`, not typed, because whether a ticket is test first is decided once, per ticket, in its `tdd` field, and a separate step would invite writing all tests before any code |
+| `test-first` | One failing test per checklist item, so tests prove the ticket. Loaded, not typed: `/build`, `/bugfix` and `/test` share it, so what makes a good test is stated once |
 
 ## What we chose not to do
 
 - **Git integration.** No branches, commits or diffs as inputs.
 - **External issue trackers.** Local files only.
 - **Rigor tiers or mandatory verification chains.** Lanes and optional steps cover small vs large work more simply.
-- **Writing all tests first.** Tests are written one at a time against checklist items, because tests written up front check imagined behaviour.
+- **Writing all tests first by default.** Tests written up front can check imagined behaviour, so the build writes them one at a time, or after the code. `/test` before the build does it only when the developer asks, one test per checklist item, each calling an interface the docs or code name.
 - **Handoff files outside the repo.**
 - **Ticketing work that already exists.** Existing features are enrolled, not backfilled.

@@ -319,3 +319,15 @@ A review asked three things: does the set work in Codex, Copilot and other agent
 - A refactor or dependency upgrade that keeps behaviour is a tweak whose existing tests must pass unchanged.
 - Left open in `design.md`: a spike lane, removing a built feature, monorepos, release and deploy, test fixtures for the skills, a format version.
 
+## 31. Test first off by default, `/test`, and pulling an existing design
+
+The developer wanted test first off unless asked, with a command that writes tests either before the build (TDD by hand) or after it, and asked whether `/design` can redesign and pull a design already finished in Figma or Stitch.
+
+**Decided:**
+- `tdd` defaults to `no`. The build still proves each item, with a test where one is cheap.
+- New command `/test <id>`, writing tests only, never app code. Unticked items get tests before their code: every one written first and seen failing, named on the item, `tdd: yes` set, then `/build` makes them pass without rewriting them. This reverses entry 25's "never all tests up front", on the developer's request only; a test written first must call an interface the docs or code name, else that is asked, which limits how much it can imagine. Ticked items get tests after their code: a failing one asks ⭐ reopen, or on a `done` ticket becomes a `Found:` note for `/bugfix`.
+- `/test` sets up the runner `architecture.md` `## Testing` names (for example Vitest, Playwright) and asks when none is named. It shares `test-first`'s rules for a good test.
+- Named `/test`: no built-in in Claude Code, Codex or Gemini CLI. VS Code Copilot Chat's `/tests` and `/setupTests` are close but distinct.
+- `/build` ends with `Next: /test <id>` instead of `/check` when `tdd: no` left a testable item without a test; `/tickets` offers `/test <id>` beside `/build <id>`.
+- `/design` pulls what an existing project in the tool already holds: `DESIGN.md` from its design system, and each screen matched to a flow step and recorded with `Prompt: none, made in the tool`. Prompts and the trigger cover only missing screens. A screen fitting no feature is a question.
+- Redesign is explicit: `/design` on a finished `DESIGN.md` changes the look and applies it to existing screens where the tool can; a change named with `/design <feature>` edits the screens behind the usual trigger, check and approval. "Never sent again" now means on a resume only.

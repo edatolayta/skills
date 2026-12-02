@@ -72,5 +72,5 @@ Every Agent item ticked and nothing failing that this ticket caused → `status:
 
 What was built in a line or two, the Changes list, every `Assumed`, `Found` and `Stuck` note, and the Human checklist the developer will run. The Next line:
 
-- `ready-for-human` → `Next: /check <id>`, a fresh review before the developer signs off with `/next done <id>`.
+- `ready-for-human` → `Next: /check <id>`, a fresh review before the developer signs off with `/next done <id>`. With `tdd: no` and a ticked item a test could reach that names no test → `Next: /test <id>` instead, to add those tests first.
 - Stuck → `Next: /build <id> (after <what the developer must do>)`.
