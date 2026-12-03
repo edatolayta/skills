@@ -341,3 +341,13 @@ The developer wanted `/build` to only implement: never create, write or change a
 - A named test that contradicts the docs, or an existing test the ticket's change left checking old behaviour, becomes a `Stuck:` note with `Next: /test <id>`. `/test` takes that in-progress ticket: it fixes the test to the docs, or keeps it and writes `Reopened:` when the code is wrong.
 - `tdd: yes` with an unticked testable item naming no test sends the build to `/test <id>` first.
 - `test-first` is loaded only by `/bugfix` and `/test`. The idea → build gate no longer asks for a test runner; `/test` asks when it needs one.
+
+## 33. Versioned releases
+
+The developer wanted to lock in a set of changes as a release instead of every push reaching users.
+
+**Decided:**
+- `plugin.json` gets `"version": "0.1.0"`, replacing "no version while a work in progress". Claude Code offers an update only when the version changes.
+- `main` holds only released work; changes go through short-lived branches and pull requests. No `develop` branch: one more branch to sync, nothing gained for a solo repo.
+- Semantic versioning, read for skills: a renamed skill or changed `.workflow/` format is breaking (minor bump on `0.x`), anything else a patch.
+- Release notes come from GitHub's generated notes, which list merged pull requests, plus a hand-written line per breaking change. Conventional Commits and release tooling were rejected as overkill for one developer.

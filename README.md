@@ -43,7 +43,7 @@ Or copy the folders under `skills/` into the agent's skills folder, keeping them
 
 ## Update
 
-Get the latest skills the same way you installed them. Updating replaces only the skills; your `.workflow/` files, `AGENTS.md`, `CONTEXT.md` and `DESIGN.md` stay as they are.
+Skills ship in numbered releases, listed with their changes on the GitHub Releases page. Get the latest the same way you installed them. Updating replaces only the skills; your `.workflow/` files, `AGENTS.md`, `CONTEXT.md` and `DESIGN.md` stay as they are.
 
 Claude Code plugin, from a terminal: refresh the marketplace first, so it sees the new version, then update the plugin and restart Claude Code.
 
