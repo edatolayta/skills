@@ -113,7 +113,7 @@ flowchart LR
     D --> N["/next"]
 ```
 
-1. `/build <id>` works down the Agent checklist, ticking each item, then moves the ticket to `ready-for-human`. Tests your way: `/test <id>` before the build writes every item's failing test and the build makes them pass (TDD by hand); after the build it adds tests for items that have none.
+1. `/build <id>` works down the Agent checklist, ticking each item, then moves the ticket to `ready-for-human`. It writes no tests and never edits one. Tests your way: `/test <id>` before the build writes every item's failing test and the build makes them pass (TDD by hand); after the build it adds tests for items that have none.
 2. `/check <id>` reviews it in a fresh session: the tests really prove each item, nothing out of scope, conventions followed. A `must fix` finding offers to reopen the ticket.
 3. You run the app, go through the Human checklist, review the diff and commit.
 4. `/next done <id>` signs it off. Anything that failed reopens the ticket with your note.

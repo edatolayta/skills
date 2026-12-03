@@ -10,7 +10,7 @@ This step writes tests and test setup, never app code. It never ticks an item an
 ## 1. Pick the ticket
 
 - `/test <id>`, or with no id the `ready-for-human` ticket `/next` would name first, else the ready ticket `/build` would pick.
-- `in-progress` → the build is mid-way: `Next: /build <id>`. Blocked → `Next: /build <blocker>`. `type: bug` → its tests are `/bugfix`'s: `Next: /bugfix <id>`.
+- `in-progress` → the build is mid-way: `Next: /build <id>`, unless Notes has a `Stuck:` line on a test, which is this step's. Blocked → `Next: /build <blocker>`. `type: bug` → its tests are `/bugfix`'s: `Next: /bugfix <id>`.
 - Unticked items get tests **before** their code; ticked items get tests **after** it. A reopened ticket can have both.
 
 ## 2. The runner
@@ -33,6 +33,8 @@ Every Agent item a test can reach that names no test gets one, as `test-first` A
 - Run it: passing → name it after the tick.
 - Failing → check the test against the docs first. Still failing → the code is wrong. Never fix it here; keep the test.
 
+**A test `/build` was stuck on.** Check it against the docs. Wrong, or checking behaviour the ticket changed → fix it to the docs and remove the `Stuck:` note. Right → the code is wrong: replace the note with `Reopened: <item>: <test> fails`.
+
 Add every test, config and helper file to Changes.
 
 ## 4. Finish
@@ -45,7 +47,7 @@ A ticked item whose test fails → ask `Reopen <id> with these <N> failing items
 
 The tests written per item, which fail and why, the files, then the Next line:
 
-- Tests written before the code, or reopened → `Next: /build <id>`, which makes them pass.
+- Tests written before the code, a stuck test handled, or reopened → `Next: /build <id>`, which makes them pass.
 - `ready-for-human`, all passing → `Next: /check <id>`.
 - A `done` ticket with a failing test → `Next: /bugfix <what's wrong>`.
 - Otherwise → `Next: /next`.

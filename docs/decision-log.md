@@ -331,3 +331,13 @@ The developer wanted test first off unless asked, with a command that writes tes
 - `/build` ends with `Next: /test <id>` instead of `/check` when `tdd: no` left a testable item without a test; `/tickets` offers `/test <id>` beside `/build <id>`.
 - `/design` pulls what an existing project in the tool already holds: `DESIGN.md` from its design system, and each screen matched to a flow step and recorded with `Prompt: none, made in the tool`. Prompts and the trigger cover only missing screens. A screen fitting no feature is a question.
 - Redesign is explicit: `/design` on a finished `DESIGN.md` changes the look and applies it to existing screens where the tool can; a change named with `/design <feature>` edits the screens behind the usual trigger, check and approval. "Never sent again" now means on a resume only.
+
+## 32. `/build` writes no tests
+
+The developer wanted `/build` to only implement: never create, write or change a test to get green, and leave every test to `/test`.
+
+**Decided:**
+- `/build` never writes, edits, skips or deletes a test. An item naming a test is built until it passes; an item with none is proven by running it and typecheck, with no test added. This replaces entry 31's "a test where one is cheap" and entry 25's test-first inside `/build`.
+- A named test that contradicts the docs, or an existing test the ticket's change left checking old behaviour, becomes a `Stuck:` note with `Next: /test <id>`. `/test` takes that in-progress ticket: it fixes the test to the docs, or keeps it and writes `Reopened:` when the code is wrong.
+- `tdd: yes` with an unticked testable item naming no test sends the build to `/test <id>` first.
+- `test-first` is loaded only by `/bugfix` and `/test`. The idea → build gate no longer asks for a test runner; `/test` asks when it needs one.

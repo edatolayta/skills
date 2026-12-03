@@ -1,22 +1,22 @@
 ---
 name: test-first
-description: Shared rules for building a workflow ticket test first - one failing test per Agent checklist item, then the least code that passes it, testing behaviour through public interfaces. Loaded by /build for a tdd yes ticket, by /bugfix for a bug's repro and by /test; not typed by the developer.
+description: Shared rules for proving a workflow ticket with tests - one failing test per Agent checklist item, then the least code that passes it, testing behaviour through public interfaces. Loaded by /bugfix for a bug's repro and by /test; not typed by the developer. /build writes no tests.
 user-invocable: false
 ---
 
 Load `workflow-files` first if it is not loaded. Skills in this set sit side by side: where one cannot be loaded by name, read `../<name>/SKILL.md`.
 
-`/build` loads this for a `tdd: yes` ticket, `/bugfix` for a bug and `/test` for what a good test is, and the caller stays in charge: it picks the item, ticks it, fills Changes and writes notes. This skill says how one item gets proven. The ticket's `tdd` field is the switch; the developer changes it in the ticket, or `/test` sets it, never by being asked here.
+`/bugfix` loads this for a bug and `/test` for what a good test is, and the caller stays in charge: it picks the item, ticks it, fills Changes and writes notes. This skill says how one item gets proven. `/build` never loads it: it writes no tests.
 
 ## Before the first item
 
 - Runner, levels, where tests live and how they are named: `architecture.md` `## Testing`. Commands (all, and one file): `AGENTS.md`, else `architecture.md`. Style and helpers: the nearest existing test.
 - Run the tests for the code this ticket touches once, before any change, so a later failure is known to be this ticket's or not.
-- No test command runs → stop test-first. Ask, as the `/build` gate does: ⭐ set the runner up in this ticket, or `tdd: no`.
+- No test command runs → stop test-first. Ask, as the `/build` gate does: ⭐ set the runner up in this ticket, or prove the fix without a test.
 
 ## One item at a time
 
-1. **Red.** The item already names a test (`/test` wrote it before the build) → run it and see it fail; never rewrite it to pass, and one that contradicts the docs is a decision, asked as the gate does. Otherwise write one test for this item only, named after the behaviour in the item's words. Run it and see it fail on the missing behaviour, not on an import, a typo or setup. A test that passes before any code either found behaviour that already exists (keep it, say so) or checks nothing (rewrite it).
+1. **Red.** Write one test for this item only, named after the behaviour in the item's words. Run it and see it fail on the missing behaviour, not on an import, a typo or setup. A test that passes before any code either found behaviour that already exists (keep it, say so) or checks nothing (rewrite it).
 2. **Green.** The least code that makes it pass, placed as the caller says. Run it and the tests beside it. No code for a later item yet.
 3. **Tidy.** With everything green, clean up names and duplication in what this item touched, and run them again. Behaviour does not change; code outside the ticket is a `Found:` note.
 4. Back to the caller to tick the item, with this test after it as `workflow-files` says.
@@ -33,7 +33,6 @@ Never write a test for an item ahead of the current one; writing them all first 
 ## Items that are not one test
 
 - `Tests pass`, typecheck, lint: run at the caller's finish.
-- A Must match line a test can reach (text shown, an element present, a state) gets a test. One only a look can prove (spacing, colour) is built, then proven as `/build` proves a `tdd: no` item.
-- `Fixed: <reason>` from a reopen: the failing test reproduces the reason first, so it cannot come back.
+- A Must match line a test can reach (text shown, an element present, a state) gets a test. One only a look can prove (spacing, colour) is built, then proven as `/build` proves an item with no test.
 - A bug: the first failing test is the original repro. It passing proves `Original repro now passes`, and it stays as the regression test.
-- Nothing a test can reach here (a real device, a service with no sandbox): built and proven as a `tdd: no` item, else a `Stuck:` note.
+- Nothing a test can reach here (a real device, a service with no sandbox): built and proven as `/build` proves an item with no test, else a `Stuck:` note.
