@@ -351,3 +351,16 @@ The developer wanted to lock in a set of changes as a release instead of every p
 - `main` holds only released work; changes go through short-lived branches and pull requests. No `develop` branch: one more branch to sync, nothing gained for a solo repo.
 - Semantic versioning, read for skills: a renamed skill or changed `.workflow/` format is breaking (minor bump on `0.x`), anything else a patch.
 - Release notes come from GitHub's generated notes, which list merged pull requests, plus a hand-written line per breaking change. Conventional Commits and release tooling were rejected as overkill for one developer.
+
+## 34. `/promo`, a utility outside the workflow
+
+The developer wanted a `/promo` command that makes promo videos for his products in the pattern he settled on (hook first, branded intro and outro), kept generic so anyone installing the set can use it with their own brand, and kept out of the core workflow.
+
+**Decided:**
+- A new group, utilities: typed by hand, outside the lanes, with no ticket, no status and no `Next:` line, and not listed by `/next`. They may read workflow files but never write to them. `disable-model-invocation: true`, so they cost no context until typed.
+- The skill holds only the method (structure, scene types, render and checks). Brand lives in a brand profile it reads: `.promo/brand.md` for a product with its own branding, else `~/.promo/brand.md` for the creator's personal brand. Keeping the brand out of the skill is what keeps it publishable.
+- The brand profile is separate from `DESIGN.md`: one styles the app's screens, the other videos about it (clips, sound, captions, call to action). Setup drafts its answers from `DESIGN.md`.
+- Hook first in every format: the branded intro sits after the hook in long-form and is left out of Reels, where the outro carries the brand.
+- The story comes from the workflow's own files where they exist (`idea.md`, features, `CONTEXT.md`), so a product built with the workflow needs almost no interview.
+- Output goes to `.promo/<slug>/`, never `.workflow/`; the developer reviews and commits the brief and beat sheet, and the video folders are gitignored.
+- Review before release: anything that was the developer's own taste (a 3.5 s intro, a terminal-style scene preference) moved out of the skill into the brand profile, which gained an optional preferred-scenes field. Codex does not honour `disable-model-invocation`, so the skill carries `agents/openai.yaml` too. Rendering checks its tools first, since not every agent has a shell or `ffmpeg`; ChatGPT chat can at most plan (brief and beats).

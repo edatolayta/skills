@@ -93,6 +93,14 @@ Copied by hand: delete the old skill folders and copy the new `skills/` folders 
 
 `workflow-files`, `interview`, `glossary` and `test-first` are shared rules the commands load on their own. You never type them.
 
+### Utilities
+
+Typed by hand, outside the workflow: they read the workflow's files but never change them, and `/next` does not track them.
+
+| Command | What it does |
+|---|---|
+| `/promo [what to promote \| slug]` | Plan and render a promo video for the product: a Reel (hook → content → outro) and/or a long-form promo (hook → intro → content → outro). The look comes from a brand profile, `.promo/brand.md` in the project or your personal `~/.promo/brand.md`; the story comes from `idea.md`, the features and the live app. Work goes in `.promo/<slug>/` |
+
 This README uses the short form (`/next`). Use your agent's form instead: `/edatolayta-skills:next` with the Claude Code plugin, `$next` in Codex.
 
 ## Scenarios
@@ -261,6 +269,9 @@ DESIGN.md            brand and theme (apps with screens)
     feature.md       what it does, rules, done when
     design.md        screens and what the build must match
     tickets/NN-<slug>.md
+.promo/              only if you use /promo
+  brand.md           optional: this product's own video branding
+  <slug>/            one promo: brief, beats, scenes, renders
 ```
 
 Feature homes can live beside the code instead (for example `src/features/<slug>/docs/`); `index.md` records where each one is. The full layout and every decision are in `docs/design.md`, and why each piece exists is in `docs/rationale.md`.
